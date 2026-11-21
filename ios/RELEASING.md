@@ -44,7 +44,7 @@ you promise anything:
 
 - A **work- or school-managed Apple Account cannot test builds.** They need a
   personal one.
-- The deployment target is **iOS 26.1** (`DECISIONS.md` NNN): an iPhone 11 or
+- The deployment target is **iOS 26.1** (`DECISIONS.md` 160): an iPhone 11 or
   later, updated. An older iOS is not offered the build at all, so ask each
   tester to update first.
 

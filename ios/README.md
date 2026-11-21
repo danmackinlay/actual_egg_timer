@@ -181,7 +181,7 @@ only ring while you are looking at it. A native app hands the system
 alarms back from the system rather than assuming: an egg timer that claims an
 alarm it has not got is worse than one with no alarm at all.
 
-The alarms are **AlarmKit's** (`DECISIONS.md` NNN): they sound as the Clock
+The alarms are **AlarmKit's** (`DECISIONS.md` 160): they sound as the Clock
 app's do, through silent mode and any Focus, with a full-screen alert on the
 Lock Screen, a banner over whatever is open, the app included, and the alert
 on a paired watch. Each is a one-off alarm at a fixed date, with the cook's
