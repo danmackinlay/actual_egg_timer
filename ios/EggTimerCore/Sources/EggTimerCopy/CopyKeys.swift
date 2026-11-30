@@ -386,6 +386,7 @@ public enum CopyKey: String, Sendable, CaseIterable {
     case `colophon.link` = "colophon.link"
     case `colophon.tail` = "colophon.tail"
     case `colophon.version` = "colophon.version"
+    case `appStore.badge` = "appStore.badge"
     case `tab.note` = "tab.note"
     case `tab.useHere` = "tab.useHere"
 

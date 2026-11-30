@@ -409,6 +409,7 @@
     "colophon.link": { "text": "The code and the science" },
     "colophon.tail": { "text": "are open for anyone to check." },
     "colophon.version": { "text": "Version {version}" },
+    "appStore.badge": { "text": "Download on the App Store" },
 
     "tab.note": { "text": "I’m already open in another tab. Press the button below to use me here instead. The other tab will stop, and any eggs I’m timing will carry on here, with their alarm." },
     "tab.useHere": { "text": "Use this tab" }

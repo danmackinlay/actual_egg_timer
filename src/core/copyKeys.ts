@@ -387,6 +387,7 @@ export interface CopyKeyArgs {
   'colophon.link': never;
   'colophon.tail': never;
   'colophon.version': 'version';
+  'appStore.badge': never;
   'tab.note': never;
   'tab.useHere': never;
 }

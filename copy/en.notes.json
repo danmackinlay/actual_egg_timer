@@ -408,6 +408,7 @@
     "colophon.link": { "surface": "body" },
     "colophon.tail": { "surface": "body" },
     "colophon.version": { "surface": "label", "note": "The last line of Settings, under the colophon: which version of the app this is, so that someone writing in can say which. {version} is the number, shown whole in a fixed-width face and selectable, to copy: on the web the release, such as 0.4.0-alpha.1; on iOS the App Store version and, in brackets, the build, such as 0.4.0 (2).", "example": {"version": "0.4.0-alpha.1"} },
+    "appStore.badge": { "surface": "a11y", "note": "The name of the link to the iPhone app’s App Store page, which is Apple’s badge, an image of these words: under the colophon in Settings and at the foot of Help, on the web only (the iPhone app is the app itself). Say what the badge says. Apple’s own badge for a language translates “Download on the”; “App Store” is never translated." },
 
     "tab.note": { "surface": "body", "note": "Web only. The whole page of a tab opened while the app is already open in another tab of the same browser. Until the button under it (tab.useHere) is pressed, this tab saves nothing and sounds no alarm. Pressing it moves the app here, with any eggs being timed, and the other tab then shows this note instead." },
     "tab.useHere": { "surface": "button", "note": "Under tab.note: moves the app to this tab, and with it any eggs being timed and their alarm." }

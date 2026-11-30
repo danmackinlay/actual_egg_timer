@@ -20,6 +20,8 @@
      (tools/precache.ts). -->
 <link rel="manifest" href="site.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Actual Egg Timer">
+<!-- Safari on iPhone offers the App Store app at the top of the page. -->
+<meta name="apple-itunes-app" content="app-id=6818486757">
 
 <!-- Absolute URLs: most scrapers will not resolve a relative one. -->
 <meta property="og:type" content="website">
@@ -621,6 +623,12 @@
         <a href="https://github.com/danmackinlay/actual_egg_timer"
         target="_blank" rel="noopener noreferrer" data-copy="colophon.link"></a>
         <span data-copy="colophon.tail"></span></p>
+      <!-- The iPhone app, at its App Store page. The badge is Apple's own
+           artwork, as served: see the one at the foot of Help. -->
+      <p class="appstore"><a href="https://apps.apple.com/app/id6818486757" target="_blank" rel="noopener noreferrer"><picture>
+          <source srcset="assets/app-store/download-black.svg" media="(prefers-color-scheme: light)">
+          <img src="assets/app-store/download-white.svg" width="120" height="40" alt="">
+        </picture><span class="sr-only" data-copy="appStore.badge"></span></a></p>
       <p id="appVersion" class="colophon__version"></p>
     </footer>
   </section>
@@ -708,6 +716,25 @@
     <p class="privacylink"><a href="/privacy" class="morelink" data-copy="help.privacy"></a></p>
     <!-- Who made it: the owner's name links the owner's blog, in a new tab. -->
     <p class="credit" data-copy="help.credit" data-copy-links></p>
+    <!-- The iPhone app, at its App Store page: the region-neutral address,
+         which Apple sends on to each visitor's own store. The badge is
+         Apple's "Download on the App Store" artwork (US-UK English), from
+         Apple's marketing tools (tools.applemarketingtools.com, served by
+         toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/<black|white>/en-us),
+         committed unmodified under assets/app-store/. Apple lets a developer
+         use it, unaltered, only to link to its own app on the App Store, under
+         its App Store Marketing Guidelines
+         (developer.apple.com/app-store/marketing/guidelines/): at least 40 px
+         high on screen, clear of anything else by a quarter of its height,
+         one per page, subordinate to the page, the black badge preferred (on
+         a light page) and the white one on a dark page. The trademark credit
+         line those guidelines ask for is on the privacy page, the site's
+         legal notice. Its name is the badge's own words; it is not drawn in
+         the iPhone app, which is the app itself. -->
+    <p class="appstore"><a href="https://apps.apple.com/app/id6818486757" target="_blank" rel="noopener noreferrer"><picture>
+        <source srcset="assets/app-store/download-black.svg" media="(prefers-color-scheme: light)">
+        <img src="assets/app-store/download-white.svg" width="120" height="40" alt="">
+      </picture><span class="sr-only" data-copy="appStore.badge"></span></a></p>
   </section>
 
 </main>
