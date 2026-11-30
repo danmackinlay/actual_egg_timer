@@ -6,6 +6,8 @@ A boiled-egg timer that computes the time from physics instead of reciting it: t
 heat conduction in a sphere, coupled to Arrhenius denaturation kinetics, with the pan
 ramp and the cooling step treated as part of the cook.
 
+<a href="https://apps.apple.com/app/id6818486757"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/app-store/download-white.svg"><img src="assets/app-store/download-black.svg" alt="Download on the App Store" width="120" height="40"></picture></a>
+
 Version `0.6.0`. No stability is promised yet: anything may change between
 versions, including what the app remembers of your cooks.
 
