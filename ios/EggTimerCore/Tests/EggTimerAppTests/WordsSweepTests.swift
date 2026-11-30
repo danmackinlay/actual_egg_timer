@@ -16,7 +16,7 @@ import EggTimerShared
 /// seconds:
 /// - the setup, every start, origin, cooling (with its water's temperature
 ///   given and not), heat kept or off, metric and Imperial, one egg and
-///   four, in English and in the English of 1750: the full product, without
+///   four, in each language, a case each: the full product, without
 ///   waiting for a solve, since a choice changes the keys before the answer
 ///   comes;
 /// - a cook to Done for each cooling, the four of start and heat among them,
@@ -80,7 +80,8 @@ extension AppTests {
     }
 
     /// The setup's words over every choice that changes which keys say it.
-    @Test func theSetupsWordsForEveryChoice() async throws {
+    @Test(arguments: languages.map { $0.tag })
+    func theSetupsWordsForEveryChoice(_ lang: String) async throws {
         let world = World()
         let model = world.model()
         defer {
@@ -89,34 +90,32 @@ extension AppTests {
         }
         let planner = model.planner
         var drawnCount = 0
-        for lang in languages.map(\.tag) {
-            Copy.use(lang)
-            for units in UnitSystem.allCases {
-                for count in [1, 4] {
-                    for start in StartChoice.allCases {
-                        for heatOff in [false, true] {
-                            for cooling in Cooling.allCases {
-                                for waterGiven in [false, true] {
-                                    for from in EggFrom.allCases {
-                                        var s = planner.settings
-                                        s.unitsChosen = units
-                                        s.eggCount = count
-                                        s.startMode = start == .hot ? .hot : .cold
-                                        s.afterBoil = heatOff ? .off : .hold
-                                        s.cooling = cooling
-                                        s.tapWaterC = waterGiven ? 14 : nil
-                                        s.bowlWaterC = waterGiven ? 12 : nil
-                                        s.startTempMode = from
-                                        planner.settings = s
-                                        planner.start = start
-                                        let at = "\(lang) \(units) \(count) \(start) heatOff \(heatOff) \(cooling) water \(waterGiven) \(from)"
-                                        expectDrawn(drawn(model, world), at)
-                                        if start == .sousVide {
-                                            let sv = sousVideCopy(planner.sousVide, now: Date(timeIntervalSince1970: world.clock.seconds), units: units)
-                                            expectDrawn([sv.headline, sv.subline, sv.note, sv.warn, sv.hint], at)
-                                        }
-                                        drawnCount += 1
+        Copy.use(lang)
+        for units in UnitSystem.allCases {
+            for count in [1, 4] {
+                for start in StartChoice.allCases {
+                    for heatOff in [false, true] {
+                        for cooling in Cooling.allCases {
+                            for waterGiven in [false, true] {
+                                for from in EggFrom.allCases {
+                                    var s = planner.settings
+                                    s.unitsChosen = units
+                                    s.eggCount = count
+                                    s.startMode = start == .hot ? .hot : .cold
+                                    s.afterBoil = heatOff ? .off : .hold
+                                    s.cooling = cooling
+                                    s.tapWaterC = waterGiven ? 14 : nil
+                                    s.bowlWaterC = waterGiven ? 12 : nil
+                                    s.startTempMode = from
+                                    planner.settings = s
+                                    planner.start = start
+                                    let at = "\(lang) \(units) \(count) \(start) heatOff \(heatOff) \(cooling) water \(waterGiven) \(from)"
+                                    expectDrawn(drawn(model, world), at)
+                                    if start == .sousVide {
+                                        let sv = sousVideCopy(planner.sousVide, now: Date(timeIntervalSince1970: world.clock.seconds), units: units)
+                                        expectDrawn([sv.headline, sv.subline, sv.note, sv.warn, sv.hint], at)
                                     }
+                                    drawnCount += 1
                                 }
                             }
                         }
@@ -124,7 +123,7 @@ extension AppTests {
                 }
             }
         }
-        #expect(drawnCount == languages.count * 2 * 2 * 3 * 2 * 5 * 2 * 3)
+        #expect(drawnCount == 2 * 2 * 3 * 2 * 5 * 2 * 3)
         await world.until("the last solve") { !planner.solver.busy }
     }
 
