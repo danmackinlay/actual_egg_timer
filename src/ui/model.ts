@@ -53,6 +53,7 @@ import { surfaceFor } from '../core/step.ts';
 import type { UnitSystem } from '../core/units.ts';
 import { chooseUnits } from '../core/units.ts';
 import { effectiveLanguage, languageAfterFlip } from './settings.ts';
+import { SYSTEM_LANGUAGE } from './copy.ts';
 import { type IdleAnswer, type PotOdds, solveIdle } from './answer.ts';
 import { targetPeakYolk_C } from '../core/slider.ts';
 import { NO_NEED, choicesOf, controlsOf, idleChoices, isSousVide, settingsOfChoices, sizeClasses } from './state.ts';
@@ -223,8 +224,8 @@ export type Msg =
    *  `groupOf`), at `at_s` on the gestures' clock. */
   | { kind: 'controls'; read: Partial<Settings>; group: HandGroup | null; at_s: number }
   | { kind: 'units'; system: UnitSystem }
-  /** A language picked in Settings. */
-  | { kind: 'language'; pick: string }
+  /** A language picked in Settings, or null for "System", the browser's. */
+  | { kind: 'language'; pick: string | null }
   | { kind: 'mute' }
   | { kind: 'eggView' }
   | { kind: 'alarm'; sound: AlarmSound }
@@ -699,8 +700,8 @@ function updatePage(m: Model, msg: Msg, now_s: number): [Model, Effect[]] | null
       let settings: Settings = { ...m.settings, unitsChosen: choice.chosen };
       const effects: Effect[] = [];
       if (choice.flip !== null) {
-        effects.push({ kind: 'language', before: effectiveLanguage(settings.language) });
-        settings = { ...settings, language: languageAfterFlip(settings.language, choice.flip) };
+        effects.push({ kind: 'language', before: effectiveLanguage(settings.language, SYSTEM_LANGUAGE) });
+        settings = { ...settings, language: languageAfterFlip(settings.language, choice.flip, SYSTEM_LANGUAGE) };
       }
       effects.push({ kind: 'save', soon: false });
       return solved({ ...m, settings: settings }, effects);
@@ -708,7 +709,7 @@ function updatePage(m: Model, msg: Msg, now_s: number): [Model, Effect[]] | null
     case 'language': {
       // Nothing about the egg changes, and the units are never touched from
       // here: that rule runs one way (LANGUAGE.md section 6).
-      const before = effectiveLanguage(m.settings.language);
+      const before = effectiveLanguage(m.settings.language, SYSTEM_LANGUAGE);
       const settings = { ...m.settings, language: { chosen: msg.pick } };
       return [{ ...m, settings: settings }, [{ kind: 'save', soon: false }, { kind: 'language', before: before }]];
     }

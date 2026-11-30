@@ -507,17 +507,19 @@
         <p id="unitsPeriod" class="setting__sub" data-copy="controls.units.period"></p>
       </fieldset>
 
-      <!-- English, or the English of 1750. Changing it never changes
-           the units; switching the units to Imperial in modern English
-           changes it (`languageAfterFlip`, src/ui/settings.ts). -->
+      <!-- The browser's language, or one chosen: English, or the English
+           of 1750. Changing it never changes the units; switching the
+           units to Imperial in modern English changes it
+           (`languageAfterFlip`, src/ui/settings.ts). -->
       <fieldset class="setting" aria-labelledby="lblLanguage">
         <div class="setting__head">
           <span id="lblLanguage" data-copy="controls.language"></span>
           <button type="button" class="info" aria-expanded="false" aria-controls="moreLanguage" data-label="controls.language"></button>
         </div>
         <p id="moreLanguage" class="disclosed" hidden data-copy="controls.language.more"></p>
-        <!-- A choice per language core offers (`fillLanguages`, src/ui/controls.ts). -->
-        <div class="seg" id="languages"></div>
+        <!-- "System", then a choice per language core offers
+             (`fillLanguages`, src/ui/controls.ts). -->
+        <select id="language" aria-labelledby="lblLanguage"></select>
       </fieldset>
 
       <!-- The alarm's sound. Choosing one plays it. -->
