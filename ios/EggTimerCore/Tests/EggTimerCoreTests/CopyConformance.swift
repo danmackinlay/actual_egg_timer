@@ -85,6 +85,20 @@ struct CopyConformance {
         }
     }
 
+    @Test("the language a cook who never chose reads, from the device's languages")
+    func systemLanguages() throws {
+        let rows = try Fixtures.list("copy.json", "systemLanguages")
+        #expect(rows.contains { ($0["language"] as? String) != defaultLanguage })
+        for c in rows {
+            let preferred = try #require(c["preferred"] as? [String])
+            let known = try #require(c["known"] as? [String])
+            let language = systemLanguage(preferred: preferred, known: known)
+            #expect(language == c["language"] as? String, "\(preferred) against \(known)")
+        }
+        let offered = try #require(rows.first?["known"] as? [String])
+        #expect(offered == languages.map(\.tag), "the first table is the languages the apps offer")
+    }
+
     @Test("which tags are the English of 1750")
     func periods() throws {
         let rows = try Fixtures.list("copy.json", "periods")

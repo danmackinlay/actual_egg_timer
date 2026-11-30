@@ -354,6 +354,7 @@ export interface CopyKeyArgs {
   'language.en': never;
   'language.en1750': never;
   'language.cs': never;
+  'language.system': 'language';
   'controls.alarm': never;
   'controls.alarm.more': never;
   'controls.alarm.timer': never;

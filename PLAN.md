@@ -90,6 +90,12 @@ and the map of the documents are `CLAUDE.md`.
     device), then cap the column at 512 pt (`.frame(maxWidth: 512)`), and
     see whether Settings' and Help's forms need it. Portrait and
     iPhone-only stay; one layout (UI.md).
+16. **Report a problem** (`DECISIONS.md` 162), in both apps: a `mailto:`
+    link at the end of Help, and "Report a translation problem" under the
+    language menu while a language other than English is chosen. The draft
+    names the app's version, its language and the platform, and the
+    language menu's names the language. Its words are keys; the privacy
+    page says what the draft carries. Waits for the address.
 
 Not until the owner asks: the words in place from `copy:edit`, each key linked
 to the web screens that show it and a draft previewed there (a preview build
@@ -126,6 +132,9 @@ first, with their own shape, composition and shell (34).
    with the words approved, `npm run ios:shots` again and both sizes uploaded in App Store
    Connect. A Lock Screen shot of the Live Activity can only be taken by
    hand (Simulator, Device > Lock).
+
+7. **The address problem reports go to** (`DECISIONS.md` 162).
+   `forgetmyeggs@` is for deleting shared eggs.
 
 Waiting on someone else: the Czech review, by the owner's friend.
 

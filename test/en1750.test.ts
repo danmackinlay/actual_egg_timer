@@ -74,8 +74,13 @@ test('the owner\'s alarm: their clause, after the cooling the cook chose', () =>
 // the switch
 // --------------------------------------------------------------------------
 
+function flipIn(system: string, state: LanguageState, ...flips: ('metricToImperial' | 'imperialToMetric')[]): LanguageState {
+  return flips.reduce((s, f) => languageAfterFlip(s, f, system), state);
+}
+
+/** The switch in a browser whose languages resolve to English. */
 function flip(state: LanguageState, ...flips: ('metricToImperial' | 'imperialToMetric')[]): LanguageState {
-  return flips.reduce((s, f) => languageAfterFlip(s, f), state);
+  return flipIn(DEFAULT_LANGUAGE, state, ...flips);
 }
 
 test('tags: 1750 in any region, and nothing else', () => {
@@ -83,15 +88,15 @@ test('tags: 1750 in any region, and nothing else', () => {
   for (const tag of ['en', 'en-US', 'xx', 'xx-x-1750', 'en-x-17500', 'en-x-175', 'x-1750', '', 'enx-1750']) {
     assert.ok(!isPeriod(tag), tag);
   }
-  assert.equal(effectiveLanguage(FRESH_LANGUAGE), DEFAULT_LANGUAGE);
+  assert.equal(effectiveLanguage(FRESH_LANGUAGE, DEFAULT_LANGUAGE), DEFAULT_LANGUAGE);
 });
 
 test('metric to Imperial in English goes into 1750, and back to metric stays there', () => {
   const imperial = flip(FRESH_LANGUAGE, 'metricToImperial');
-  assert.equal(effectiveLanguage(imperial), PERIOD_LANGUAGE);
+  assert.equal(effectiveLanguage(imperial, DEFAULT_LANGUAGE), PERIOD_LANGUAGE);
   assert.deepEqual(flip(imperial, 'imperialToMetric'), imperial, 'back to metric leaves 1750 alone');
   const chosen = { chosen: 'en' };
-  assert.equal(effectiveLanguage(flip(chosen, 'metricToImperial', 'imperialToMetric')), PERIOD_LANGUAGE);
+  assert.equal(effectiveLanguage(flip(chosen, 'metricToImperial', 'imperialToMetric'), DEFAULT_LANGUAGE), PERIOD_LANGUAGE);
 });
 
 test('Imperial to metric never moves the language', () => {
@@ -102,20 +107,30 @@ test('Imperial to metric never moves the language', () => {
 
 test('choosing English in the picker leaves 1750 and keeps the units as they are', () => {
   const picked = { chosen: 'en' };
-  assert.equal(effectiveLanguage(picked), 'en');
-  assert.equal(effectiveLanguage(flip(picked, 'imperialToMetric')), 'en');
+  assert.equal(effectiveLanguage(picked, DEFAULT_LANGUAGE), 'en');
+  assert.equal(effectiveLanguage(flip(picked, 'imperialToMetric'), DEFAULT_LANGUAGE), 'en');
 });
 
 test('1750 chosen in the picker is not left by the units', () => {
   const picked = { chosen: PERIOD_LANGUAGE };
-  assert.equal(effectiveLanguage(flip(picked, 'imperialToMetric')), PERIOD_LANGUAGE);
-  assert.equal(effectiveLanguage(flip(picked, 'metricToImperial', 'imperialToMetric')), PERIOD_LANGUAGE);
+  assert.equal(effectiveLanguage(flip(picked, 'imperialToMetric'), DEFAULT_LANGUAGE), PERIOD_LANGUAGE);
+  assert.equal(effectiveLanguage(flip(picked, 'metricToImperial', 'imperialToMetric'), DEFAULT_LANGUAGE), PERIOD_LANGUAGE);
 });
 
 test('a language that is not English is never moved', () => {
   const other: LanguageState = { chosen: 'xx' };
   assert.deepEqual(flip(other, 'metricToImperial'), other);
   assert.deepEqual(flip(other, 'imperialToMetric'), other);
+});
+
+test('a cook who never chose reads the system\'s language, and the switch follows it', () => {
+  // A browser in a language that is not English: Imperial leaves it alone.
+  assert.equal(effectiveLanguage(FRESH_LANGUAGE, 'xx'), 'xx');
+  assert.deepEqual(flipIn('xx', FRESH_LANGUAGE, 'metricToImperial'), FRESH_LANGUAGE);
+  // A cook who chose English in it is moved as any English cook is.
+  assert.deepEqual(flipIn('xx', { chosen: 'en' }, 'metricToImperial'), { chosen: PERIOD_LANGUAGE });
+  // A choice stands over the system's.
+  assert.equal(effectiveLanguage({ chosen: PERIOD_LANGUAGE }, 'xx'), PERIOD_LANGUAGE);
 });
 
 // --------------------------------------------------------------------------

@@ -12,7 +12,7 @@ import { type Quantity, parse } from '../core/units.ts';
 import { DEFAULTS } from '../core/inputs.ts';
 import { withCoolingWater } from '../core/running.ts';
 import { ALARM_SOUNDS, LANGUAGE_TAGS, readAlarmSound } from './settings.ts';
-import { ROOM_INPUTS, noteInput } from './controls.ts';
+import { ROOM_INPUTS, SYSTEM_CHOICE, noteInput } from './controls.ts';
 import { page, radioValue } from './dom.ts';
 import { gestureNow_s, groupOf } from './edit.ts';
 import { send } from './send.ts';
@@ -152,10 +152,11 @@ export function onInput(event: Event): void {
     return;
   }
   // So is the language, which changes every word and no number.
-  if (target instanceof HTMLInputElement && target.name === 'language') {
-    if (event.type === 'change' && LANGUAGE_TAGS.includes(target.value)) {
-      send({ kind: 'language', pick: target.value });
-    }
+  // "System" is no choice: the browser's languages decide.
+  if (target instanceof HTMLSelectElement && target.id === 'language') {
+    if (event.type !== 'change') return;
+    if (target.value === SYSTEM_CHOICE) send({ kind: 'language', pick: null });
+    else if (LANGUAGE_TAGS.includes(target.value)) send({ kind: 'language', pick: target.value });
     return;
   }
   if (target instanceof HTMLInputElement && target.name === 'alarm') {

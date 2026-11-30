@@ -1171,5 +1171,11 @@ Decided by the owner, 30 November 2026:
     our order"). German for its cooks, who would care most: a soft egg
     boiled "by feel" is a national joke (Loriot's *Das Frühstücksei*), and
     its compounds test the small surfaces' length budgets. Japanese for the
-    yolk (onsen tamago, hanjuku, the ramen egg on ice), once the layout
-    takes text without spaces.
+    yolk (onsen tamago, hanjuku, the ramen egg on ice), once the length
+    budgets measure width rather than characters: a Japanese character is
+    about twice a Latin letter's width.
+162. **A cook reports a problem by email**, from a link at the end of Help
+    and, while a language other than English is chosen, one under the
+    language menu. The link opens a draft in the cook's own mail app,
+    filled in with the app's version, its language and the platform, which
+    the cook sees and can edit before sending; nothing new on the server.

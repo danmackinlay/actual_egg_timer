@@ -376,6 +376,7 @@
     "language.en": { "text": "English" },
     "language.en1750": { "text": "English (1750)" },
     "language.cs": { "text": "Čeština" },
+    "language.system": { "text": "Systém ({language})" },
     "controls.alarm": { "text": "Zvuk budíku" },
     "controls.alarm.more": { "text": "Co uslyšíte, když je čas vyndat vejce a když vychladnou. Vyberte si zvuk a uslyšíte ho. Hlasy slepice nahráli Jofae a Rudmer Rotteveel, kteří je sdílejí na Freesoundu." },
     "controls.alarm.timer": { "text": "Kuchyňská minutka" },

@@ -129,7 +129,7 @@ function own(reloaded: boolean): void {
   wired = true;
   // The language picker follows the words on screen, not each frame: they
   // change only once a new catalogue is in (effects.ts, `followLanguage`).
-  applyLanguageToDom();
+  applyLanguageToDom(settings.language);
   // From here on every change to the page is a message (send.ts).
   startRunner(stores, initial);
   restoreCook(reloaded);

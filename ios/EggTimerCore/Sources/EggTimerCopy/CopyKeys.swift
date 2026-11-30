@@ -353,6 +353,7 @@ public enum CopyKey: String, Sendable, CaseIterable {
     case `language.en` = "language.en"
     case `language.en1750` = "language.en1750"
     case `language.cs` = "language.cs"
+    case `language.system` = "language.system"
     case `controls.alarm` = "controls.alarm"
     case `controls.alarm.more` = "controls.alarm.more"
     case `controls.alarm.timer` = "controls.alarm.timer"
@@ -492,6 +493,7 @@ public enum CopyKey: String, Sendable, CaseIterable {
         .`duration.hoursMinutes`: ["hours", "minutes"],
         .`duration.days`: ["days"],
         .`duration.weeks`: ["weeks"],
+        .`language.system`: ["language"],
         .`activity.target`: ["doneness", "yolk"],
         .`activity.summary`: ["doneness", "mass", "yolk"],
         .`colophon.version`: ["version"],

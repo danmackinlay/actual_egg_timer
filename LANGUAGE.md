@@ -450,13 +450,26 @@ per-cook taste offset absorbs the remaining difference for each cook. Pooled
 data can then show whether "soft" in one language sits somewhere else on the
 dose scale than in another (§6).
 
-**With a second language the choice becomes a menu** (the owner). It lists
-first "System (Čeština)" and the like, following the phone's or browser's
-language, then every language in its own name, with the English of 1750
-under English. The web uses a `<select>`. iOS uses a menu-style `Picker`
-that follows iOS's own per-app language setting, which appears once the app
-declares several localizations (`cs` in `CFBundleLocalizations`,
-`ios/project.yml`).
+**The choice is a menu** (the owner). It lists first "System (English)",
+`language.system` with the language's own name standing alone in the
+parenthesis, then every language in its own name, in `LANGUAGES`' order,
+with the English of 1750 under English. System is no choice: it is stored
+as a null `chosen`, and a cook who never chose reads it. It resolves by
+`systemLanguage`, in core and fixtured: the first of the device's
+languages, most wanted first, whose language the apps offer, never the
+English of 1750, which no device asks for, and otherwise English. A
+regional English resolves to English, and its words still come from
+`catalogueChain`. The units switch reads the language on screen, so
+Imperial takes a cook reading the system's English into 1750 as it takes
+one who chose English.
+
+- **The web** uses a `<select>`, `#language`, and reads
+  `navigator.languages` once, at load.
+- **iOS** uses a `MenuChoice`, `settings.language`, and reads
+  `Locale.preferredLanguages`, which follows iOS's own per-app language
+  setting. That setting appears once the app declares several
+  localizations (`cs` in `CFBundleLocalizations`, `ios/project.yml`), and a
+  change of it relaunches the app.
 
 **Quality bar.** A translation can be drafted by machine. It does not ship until
 someone who speaks the language, and cooks, has read it on the screen.
@@ -479,7 +492,8 @@ lacks falls back to `en`, English's plural rule with it; the twins may lag
 the English (`DECISIONS.md` 116).
 
 **In and out.** The picker in Settings has a row, *English (1750)*, under
-English; choosing *English* leaves it, and keeps °F. A cook reading
+English; choosing *English*, or *System* where the system's language is
+English, leaves it, and keeps °F. A cook reading
 English who flips Metric to Imperial goes into 1750 too; flipping back
 changes nothing about the language (`DECISIONS.md` 77), and changing the
 language never touches the units. In an English UI one line under the

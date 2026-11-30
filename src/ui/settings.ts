@@ -12,7 +12,7 @@
 
 import type { SizeClass } from '../core/geometry.ts';
 import { DEFAULTS, LIMITS, type Limit, clamp } from '../core/inputs.ts';
-import { DEFAULT_LANGUAGE, LANGUAGES, PERIOD_LANGUAGE, isPeriod } from '../core/copy.ts';
+import { LANGUAGES, PERIOD_LANGUAGE, isPeriod } from '../core/copy.ts';
 import { languageOf } from '../core/format.ts';
 import {
   COOLINGS, type Cooling, HEATS_AFTER_BOIL, type HeatAfterBoil, START_MODES, type StartMode,
@@ -64,7 +64,7 @@ export interface Settings {
    *  (`effectiveUnits`), so a default is never stored as a choice. */
   unitsChosen: UnitSystem | null;
   /** The language the cook chose, or the units switch put on screen, or
-   *  null for the default (`LanguageState`). */
+   *  null for the browser's (`LanguageState`). */
   language: LanguageState;
   /** "I have a probe thermometer": ask for a reading at the middle of the
    *  egg when the cooling ends. Off until the cook says so. */
@@ -100,8 +100,8 @@ export function readAlarmSound(raw: unknown): AlarmSound {
 }
 
 /** Which catalogue the cook reads: `chosen` is the cook's pick, or 1750 put
- *  there by the units switch (`languageAfterFlip`), or null for the default,
- *  kept apart from it as the units are. */
+ *  there by the units switch (`languageAfterFlip`), or null for "System",
+ *  the browser's languages, kept apart from a choice as the units are. */
 export interface LanguageState {
   chosen: string | null;
 }
@@ -112,17 +112,20 @@ export const LANGUAGE_TAGS: readonly string[] = LANGUAGES.map((l) => l.tag);
 
 export const FRESH_LANGUAGE: LanguageState = { chosen: null };
 
-/** The catalogue on screen. */
-export function effectiveLanguage(state: LanguageState): string {
-  return state.chosen ?? DEFAULT_LANGUAGE;
+/** The catalogue on screen: the cook's choice, or for a cook who never
+ *  made one, `system`, the language the browser's resolve to
+ *  (`systemLanguage` in core). */
+export function effectiveLanguage(state: LanguageState, system: string): string {
+  return state.chosen ?? system;
 }
 
 /** The language after the cook's own switch of units (LANGUAGE.md section
- *  6): metric to Imperial in modern English goes into 1750. Anything else -
- *  back to metric, another language, 1750 already - leaves it, and the cook
- *  leaves 1750 with the picker. */
-export function languageAfterFlip(state: LanguageState, flip: UnitsFlip): LanguageState {
-  const tag = effectiveLanguage(state);
+ *  6): metric to Imperial in modern English goes into 1750, the browser's
+ *  English as much as one chosen. Anything else - back to metric, another
+ *  language, 1750 already - leaves it, and the cook leaves 1750 with the
+ *  picker. */
+export function languageAfterFlip(state: LanguageState, flip: UnitsFlip, system: string): LanguageState {
+  const tag = effectiveLanguage(state, system);
   if (flip !== 'metricToImperial' || languageOf(tag) !== 'en' || isPeriod(tag)) return state;
   return { chosen: PERIOD_LANGUAGE };
 }
