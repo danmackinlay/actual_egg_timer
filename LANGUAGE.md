@@ -408,7 +408,7 @@ The tests then ask for what the row names:
   `OWN_CONVENTION` (`src/core/format.ts`). Czech has both.
 
 **The first one is Czech** (`DECISIONS.md` 15), then German, then Japanese
-(161). A friend of the owner will review the Czech. Czech is a harder test of the machinery than German would have been,
+(161), the German with one sly nod to Loriot that 161 describes. A friend of the owner will review the Czech. Czech is a harder test of the machinery than German would have been,
 in three ways:
 
 - **It has four plural categories, one of them for fractions.** `Intl` gives
