@@ -124,7 +124,7 @@ extension AppTests {
                 }
             }
         }
-        #expect(drawnCount == 2 * 2 * 2 * 3 * 2 * 5 * 2 * 3)
+        #expect(drawnCount == languages.count * 2 * 2 * 3 * 2 * 5 * 2 * 3)
         await world.until("the last solve") { !planner.solver.busy }
     }
 

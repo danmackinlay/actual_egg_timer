@@ -79,6 +79,7 @@ export interface Language {
 export const LANGUAGES: readonly Language[] = [
   { tag: DEFAULT_LANGUAGE, name: 'language.en' },
   { tag: PERIOD_LANGUAGE, name: 'language.en1750' },
+  { tag: 'cs', name: 'language.cs' },
 ];
 
 /** An argument to a message. A string goes in as it is: a name, or text the
