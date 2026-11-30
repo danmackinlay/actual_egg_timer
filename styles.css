@@ -874,7 +874,6 @@ button.danger { color: var(--warn); border-color: color-mix(in srgb, var(--warn)
 /* Apple's App Store badge, in Settings' colophon and last on Help: 40 px high,
    Apple's least on screen, with a quarter of that clear on every side, and
    nothing beside it. The badge itself is Apple's artwork, untouched. */
-#colophon p.appstore { margin: 12px 0; }
 #help p.appstore { margin: 22px 0 0; }
 p.appstore a { display: inline-block; padding: 10px; margin: -10px; line-height: 0; border-radius: 9px; }
 p.appstore img { display: block; width: auto; height: 40px; }
