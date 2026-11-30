@@ -375,6 +375,7 @@
     "controls.language.more": { "text": "English (1750) je angličtina, jak ji psal Samuel Johnson. Když čtete anglicky a zvolíte imperiální jednotky, přepnu do ní. Zvolte English, pokud chcete imperiální jednotky v dnešní angličtině." },
     "language.en": { "text": "English" },
     "language.en1750": { "text": "English (1750)" },
+    "language.cs": { "text": "Čeština" },
     "controls.alarm": { "text": "Zvuk budíku" },
     "controls.alarm.more": { "text": "Co uslyšíte, když je čas vyndat vejce a když vychladnou. Vyberte si zvuk a uslyšíte ho. Hlasy slepice nahráli Jofae a Rudmer Rotteveel, kteří je sdílejí na Freesoundu." },
     "controls.alarm.timer": { "text": "Kuchyňská minutka" },
