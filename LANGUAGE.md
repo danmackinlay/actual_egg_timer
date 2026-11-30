@@ -407,8 +407,8 @@ The tests then ask for what the row names:
   writes numbers one way wherever it is read, its region in
   `OWN_CONVENTION` (`src/core/format.ts`). Czech has both.
 
-**The first one is Czech** (`DECISIONS.md` 15). A friend of the owner will
-review it. Czech is a harder test of the machinery than German would have been,
+**The first one is Czech** (`DECISIONS.md` 15), then German, then Japanese
+(161). A friend of the owner will review the Czech. Czech is a harder test of the machinery than German would have been,
 in three ways:
 
 - **It has four plural categories, one of them for fractions.** `Intl` gives

@@ -17,7 +17,8 @@ and the map of the documents are `CLAUDE.md`.
 2. **Czech (F5)**, when the owner's friend can review it. Add it to the
    picker in both apps, which becomes a menu, and `cs` to
    `CFBundleLocalizations` (`LANGUAGE.md` §5). Hand the reviewer wording that
-   will not move again.
+   will not move again. German, then Japanese, follow it (`DECISIONS.md`
+   161).
 3. **Fold iOS's `PhaseActions` into the readout.** It keeps a layout per
    phase, though its words are already the readout's; the rest of `Cook` is
    core's `CookState`, stepped.
