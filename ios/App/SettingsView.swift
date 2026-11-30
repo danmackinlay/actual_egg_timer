@@ -314,7 +314,6 @@ struct SettingsView: View {
         return tuned ?? measured ?? .none
     }
 
-    /// The web's colophon, with its link to the source.
     /// "System (English)": the language the phone's resolve to, in its own
     /// name.
     private var systemChoice: Words {
@@ -323,6 +322,7 @@ struct SettingsView: View {
         return tr(.`language.system`, ["language": .text(name)])
     }
 
+    /// The web's colophon, with its link to the source.
     private var colophon: AttributedString {
         var name = AttributedString(tr(.`colophon.name`).string)
         name.font = .app(.footnote, weight: .semibold, size: dynamicTypeSize)
