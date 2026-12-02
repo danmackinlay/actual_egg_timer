@@ -34,7 +34,11 @@ export const LIMITS = {
   /** A kitchen's air (the room setting): colder than 5 C is a cellar,
    *  hotter than 40 C a kitchen nobody cooks in. */
   room_C: { lo: 5, hi: 40 },
-  altitude_m: { lo: -400, hi: 5000 },
+  /** The Dead Sea's shore to the top of Kilimanjaro (5895 m), past Everest
+   *  Base Camp (5364 m) and the highest towns (La Rinconada, about 5100 m).
+   *  Water boils at 80 C at 6000 m, where a kept boil still sets the white
+   *  and reaches a firm yolk; higher is the climbers' camps. */
+  altitude_m: { lo: -400, hi: 6000 },
   waterLitres: { lo: 0.25, hi: 12 },
   /** A bowl of water to cool the eggs in: half a litre covers two eggs in a
    *  cereal bowl; eight is a washing-up bowl. */

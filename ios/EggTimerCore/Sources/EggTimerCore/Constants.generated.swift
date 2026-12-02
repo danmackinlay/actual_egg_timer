@@ -80,7 +80,9 @@ public enum Limits {
     /// A kitchen's air (the room setting): colder than 5 C is a cellar, hotter than 40 C a kitchen
     /// nobody cooks in.
     public static let roomC: ClosedRange<Double> = 5.0...40.0
-    public static let altitudeM: ClosedRange<Double> = -400.0...5000.0
+    /// The Dead Sea's shore to the top of Kilimanjaro (5895 m), past Everest Base Camp (5364 m) and
+    /// the highest towns (La Rinconada, about 5100 m).
+    public static let altitudeM: ClosedRange<Double> = -400.0...6000.0
     public static let waterLitres: ClosedRange<Double> = 0.25...12.0
     /// A bowl of water to cool the eggs in: half a litre covers two eggs in a cereal bowl; eight is
     /// a washing-up bowl.
