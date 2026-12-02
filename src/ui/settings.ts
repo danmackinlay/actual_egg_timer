@@ -130,6 +130,19 @@ export function languageAfterFlip(state: LanguageState, flip: UnitsFlip, system:
   return { chosen: PERIOD_LANGUAGE };
 }
 
+/** The language a link asks for, `?lang=cs`: the offered tag it names,
+ *  whole (`en-x-1750`) or by its language (`cs`, `cs-CZ`), or null. A link
+ *  is how the app is shared in a language its reader's browser does not
+ *  ask for. */
+export function linkedLanguage(search: string, known: readonly string[]): string | null {
+  const wanted = new URLSearchParams(search).get('lang');
+  if (wanted === null || wanted === '') return null;
+  for (const tag of known) if (tag.toLowerCase() === wanted.toLowerCase()) return tag;
+  const language = languageOf(wanted);
+  for (const tag of known) if (!isPeriod(tag) && languageOf(tag) === language) return tag;
+  return null;
+}
+
 /** A stored state, read defensively: anything malformed is the fresh one. A
  *  tag is kept only if it is one of `known`, so a catalogue that has gone
  *  cannot be asked for. Any other field is ignored. */

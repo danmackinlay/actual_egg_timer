@@ -17,6 +17,7 @@ import {
 } from '../core/copy.ts';
 import { formatTimeOfDay, formattingLocale } from '../core/format.ts';
 import { request } from './idle.ts';
+import { LANGUAGE_TAGS, linkedLanguage } from './settings.ts';
 
 /** The language on screen, and the catalogues that render it. */
 let active: { language: string; catalogue: Catalogue } | null = null;
@@ -120,6 +121,10 @@ function browserLanguages(): readonly string[] {
  *  (`systemLanguage` in core). Fixed for the life of the page, as the
  *  browser's languages are until it reloads it. */
 export const SYSTEM_LANGUAGE = systemLanguage(browserLanguages());
+
+/** The language the page's address asks for (`linkedLanguage`), or null.
+ *  The app takes it as the cook's pick, once, at boot (app.ts). */
+export const LINK_LANGUAGE = typeof location === 'undefined' ? null : linkedLanguage(location.search, LANGUAGE_TAGS);
 
 let forcedFormatLocale: string | null = null;
 

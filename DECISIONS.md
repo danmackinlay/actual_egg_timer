@@ -1173,7 +1173,13 @@ Decided by the owner, 30 November 2026:
     its compounds test the small surfaces' length budgets. Japanese for the
     yolk (onsen tamago, hanjuku, the ramen egg on ice), once the length
     budgets measure width rather than characters: a Japanese character is
-    about twice a Latin letter's width.
+    about twice a Latin letter's width. The German slyly references Loriot
+    (the owner: "add an intent to slyly reference Loriot in the DE
+    translation"): one nod, in a place where the words are already about
+    timing by feel, such as Help's getting reliable eggs (`help.reliable.*`)
+    with "nach Gefühl" against the clock. It reads as plain advice to a cook
+    who has never seen the sketch, names neither it nor Loriot, and quotes
+    no more than a phrase. The German reviewer says whether it lands.
 162. **A cook reports a problem by email**, from a link at the end of Help
     and, while a language other than English is chosen, one under the
     language menu. The link opens a draft in the cook's own mail app,
