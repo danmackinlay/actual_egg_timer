@@ -1185,3 +1185,12 @@ Decided by the owner, 30 November 2026:
     language menu. The link opens a draft in the cook's own mail app,
     filled in with the app's version, its language and the platform, which
     the cook sees and can edit before sending; nothing new on the server.
+
+Decided by the owner, 2 December 2026:
+
+163. **The altitude reaches 6000 m** ("make sure that we go high enough to
+    reach any big name, famous high altitude places. Let's not be crazy
+    though. They're not going to be boiling eggs in space"): Everest Base
+    Camp (5364 m), the highest towns and the top of Kilimanjaro (5895 m),
+    not the climbers' camps above. Cooks had complained that 5000 m stopped
+    short of Everest Base Camp.
