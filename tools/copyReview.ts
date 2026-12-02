@@ -84,12 +84,28 @@ ${CHANGING}
   console.log(`${out}: ${count} to read.`);
 }
 
+const USAGE = `npm run copy:review [-- out.html]   default _dev/copy-review.html
+npm run copy:approve [-- <commit>]  record HEAD (or <commit>) as approved`;
+
+// It takes no flags: an argument starting with "-" is refused rather than
+// read as a file to write or a commit to approve. --help prints the usage.
+const approving = process.argv[2] === 'approve';
+const args = process.argv.slice(approving ? 3 : 2);
+if (args.includes('--help') || args.includes('-h')) {
+  console.log(USAGE);
+  process.exit(0);
+}
+if (args.length > 1 || args.some((a) => a.startsWith('-'))) {
+  console.error(`not understood: ${args.join(' ')}\n${USAGE}`);
+  process.exit(2);
+}
+
 try {
-  if (process.argv[2] === 'approve') {
-    const hash = approve(process.argv[3]);
+  if (approving) {
+    const hash = approve(args[0]);
     console.log(`approved the words at ${hash.slice(0, 10)}; commit ${APPROVED_PATH}.`);
   } else {
-    review(process.argv[2] ?? '_dev/copy-review.html');
+    review(args[0] ?? '_dev/copy-review.html');
   }
 } catch (e) {
   console.error((e as Error).message);

@@ -15,9 +15,10 @@ import { SLIDER_STEPS } from '../core/slider.ts';
 import { startTempPreset_C } from '../core/inputs.ts';
 import { languageOf } from '../core/format.ts';
 import { LANGUAGES } from '../core/copy.ts';
-import { activeLocale, t } from './copy.ts';
+import { SYSTEM_LANGUAGE, activeLocale, t } from './copy.ts';
 import { page, selectRadio, setText } from './dom.ts';
 import type { Model } from './model.ts';
+import type { LanguageState } from './settings.ts';
 import { controlsOf, currentAmbient_C, currentEgg, room_C, sizeClasses } from './state.ts';
 import { T_COLD_TAP_C } from '../core/constants.ts';
 import { LIMITS, type Limit, START_TEMP_PRESETS_C, type Settings } from './store.ts';
@@ -249,29 +250,37 @@ export function drawForm(f: FormView): void {
   setText(page().helpSousVide, f.helpSous);
 }
 
-/** The picker, and the line under the Imperial option that says the English
- *  of 1750 is there, which only an English page shows. */
-export function applyLanguageToDom(): void {
-  selectRadio('language', activeLocale());
+/** The picker, at the cook's choice or at "System", which names the language
+ *  the browser's resolve to; and the line under the Imperial option that says
+ *  the English of 1750 is there, which only an English page shows. */
+export function applyLanguageToDom(language: LanguageState): void {
+  const picker = page().language;
+  const system = picker.options[0];
+  const named = LANGUAGES.find((l) => l.tag === SYSTEM_LANGUAGE);
+  if (system !== undefined && named !== undefined) system.textContent = t('language.system', { language: t(named.name) });
+  picker.value = language.chosen ?? SYSTEM_CHOICE;
   page().unitsPeriod.hidden = languageOf(activeLocale()) !== 'en';
 }
 
-/** The language picker: a choice per language core offers, in its order
- *  (`LANGUAGES`), each named by its key. Filled once, before the words are
- *  first drawn, so `applyCopy` names them with the rest of the page. */
+/** The value of the picker's "System": no tag, which is no choice. */
+export const SYSTEM_CHOICE = '';
+
+/** The language picker, a menu: first "System", then a choice per language
+ *  core offers, in its order (`LANGUAGES`), each named by its key. Filled
+ *  once, before the words are first drawn, so `applyCopy` names them with the
+ *  rest of the page; "System" takes an argument, so `applyLanguageToDom`
+ *  names it. */
 export function fillLanguages(doc: Document): void {
-  const seg = doc.getElementById('languages');
-  if (seg === null || seg.childElementCount > 0) return;
+  const picker = doc.getElementById('language');
+  if (!(picker instanceof HTMLSelectElement) || picker.options.length > 0) return;
+  const system = doc.createElement('option');
+  system.value = SYSTEM_CHOICE;
+  picker.append(system);
   for (const language of LANGUAGES) {
-    const input = doc.createElement('input');
-    input.type = 'radio';
-    input.name = 'language';
-    input.id = `language-${language.tag}`;
-    input.value = language.tag;
-    const label = doc.createElement('label');
-    label.htmlFor = input.id;
-    label.dataset['copy'] = language.name;
-    seg.append(input, label);
+    const option = doc.createElement('option');
+    option.value = language.tag;
+    option.dataset['copy'] = language.name;
+    picker.append(option);
   }
 }
 

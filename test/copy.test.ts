@@ -20,7 +20,7 @@ import { readFileSync } from 'node:fs';
 
 import {
   type Catalogue, OVERLAYS, PLURAL_CATEGORIES, catalogueChain, midSentence, parseCatalogue, placeholders,
-  pluralCategory, regionOf, render, renderRef, templatesOf,
+  pluralCategory, regionOf, render, renderRef, systemLanguage, templatesOf,
 } from '../src/core/copy.ts';
 import { formatNumber, formattingLocale, languageOf } from '../src/core/format.ts';
 import { appsUsing, catalogueTags, english, readNotes, readSurfaces } from '../tools/copyNotes.ts';
@@ -361,13 +361,28 @@ test('Help\'s sources are data both apps read: an https address and a citation e
 // --------------------------------------------------------------------------
 
 test('an overlay says only what its region says differently, against today\'s English', () => {
-  const regional = LOCALES.filter((l) => l !== 'en' && !l.includes('-x-'));
+  const regional = LOCALES.filter((l) => regionOf(l) !== null);
   assert.deepEqual([...regional].sort(), [...OVERLAYS].sort(), 'every regional catalogue is an overlay, and every overlay ships');
   for (const tag of OVERLAYS) {
     const json = JSONS.get(tag) as CatalogueJson;
     assert.equal(json.locale, tag);
     assert.deepEqual(listed(overlayProblems(json, EN_JSON)), []);
   }
+});
+
+test('a cook who never chose reads the first of the device\'s languages the apps offer, never 1750, else English', () => {
+  // Czech, which no catalogue holds yet, stands for a second language.
+  const known = ['en', 'en-x-1750', 'cs'];
+  assert.equal(systemLanguage(['cs-CZ'], known), 'cs');
+  assert.equal(systemLanguage(['cs'], known), 'cs');
+  assert.equal(systemLanguage(['de-DE', 'cs-CZ'], known), 'cs', 'a language not offered is passed over');
+  assert.equal(systemLanguage(['de-DE', 'en-GB', 'cs-CZ'], known), 'en', 'the most wanted first');
+  assert.equal(systemLanguage(['en-AU'], known), 'en', 'regional English is English; its words are catalogueChain\'s');
+  assert.equal(systemLanguage(['en-US-x-1750', 'cs'], known), 'en', 'never the English of 1750');
+  assert.equal(systemLanguage([], known), 'en');
+  assert.equal(systemLanguage(['fr-FR'], known), 'en');
+  // The languages the apps offer, when no table is named.
+  assert.equal(systemLanguage(['fr-FR', 'en-US']), 'en');
 });
 
 test('the region of a tag, and the catalogues that render a language', () => {

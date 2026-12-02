@@ -79,7 +79,28 @@ export interface Language {
 export const LANGUAGES: readonly Language[] = [
   { tag: DEFAULT_LANGUAGE, name: 'language.en' },
   { tag: PERIOD_LANGUAGE, name: 'language.en1750' },
+  { tag: 'cs', name: 'language.cs' },
 ];
+
+/**
+ * The language a cook who never chose one reads, "System" in the pickers
+ * (LANGUAGE.md section 5): the first of the device's languages, `preferred`,
+ * most wanted first, whose language one of `known` is, as that tag, or
+ * else English. `known` is the tags the apps offer, `LANGUAGES`', unless a
+ * test names others. Never the English of 1750, which no device asks for:
+ * an English device reads modern English, and its region's words come from
+ * `catalogueChain`.
+ */
+export function systemLanguage(preferred: readonly string[], known: readonly string[] = LANGUAGES.map((l) => l.tag)): string {
+  for (let i = 0; i < preferred.length; i++) {
+    const wanted = languageOf(preferred[i]);
+    if (wanted === '') continue;
+    for (let j = 0; j < known.length; j++) {
+      if (!isPeriod(known[j]) && languageOf(known[j]) === wanted) return known[j];
+    }
+  }
+  return DEFAULT_LANGUAGE;
+}
 
 /** An argument to a message. A string goes in as it is: a name, or text the
  *  app has already rendered. A number is a count, and is written in the

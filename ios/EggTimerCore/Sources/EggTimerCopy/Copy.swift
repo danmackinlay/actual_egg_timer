@@ -275,6 +275,22 @@ public func isPeriod(_ tag: String) -> Bool {
     return languageOf(lower) == "en" && (lower.hasSuffix("-" + periodSubtag) || lower.contains("-" + periodSubtag + "-"))
 }
 
+/// The language a cook who never chose one reads, "System" in the picker:
+/// the first of the device's languages, `preferred`, most wanted first,
+/// whose language one of `known` is, as that tag, or else English; never
+/// the English of 1750, which no device asks for. The web's
+/// `systemLanguage`.
+public func systemLanguage(preferred: [String], known: [String] = languages.map(\.tag)) -> String {
+    for tag in preferred {
+        let wanted = languageOf(tag)
+        if wanted.isEmpty { continue }
+        for offered in known where !isPeriod(offered) && languageOf(offered) == wanted {
+            return offered
+        }
+    }
+    return defaultLanguage
+}
+
 /// A language the app offers, a row of `languages`: the web's `Language`.
 public struct Language: Sendable, Equatable {
     /// Its catalogue's tag, `copy/<tag>.json`: what a choice of it stores.

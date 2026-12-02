@@ -132,7 +132,10 @@ out" keeps the pull and sends the correction to the record. Nothing past
 the question is shown or rung until it is answered.
 
 **Settings** holds what changes rarely (§2), each row with its (i); the
-consent for sharing is always on screen, never behind the (i). In sous-vide
+consent for sharing is always on screen, never behind the (i). The language
+is a menu: first *System (English)*, the phone's or the browser's language
+among those the app has, then each language in its own name, the English
+of 1750 under English (`LANGUAGE.md` §5). In sous-vide
 the settings that change nothing there (the altitude and the probe) are put
 away; while a cook runs, what I've learned and sharing are too.
 

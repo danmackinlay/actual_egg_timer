@@ -4,9 +4,11 @@
  */
 
 import {
-  type Catalogue, type CopyArg, type CopyArgs, OVERLAYS, PLURAL_CATEGORIES, catalogueChain, formatArg, parseCatalogue,
-  isPeriod, pluralCategory, regionOf, render,
+  type Catalogue, type CopyArg, type CopyArgs, LANGUAGES, OVERLAYS, PLURAL_CATEGORIES, catalogueChain, formatArg, parseCatalogue,
+  isPeriod, pluralCategory, regionOf, render, systemLanguage,
 } from '../../src/core/copy.ts';
+
+const LANGUAGE_TAGS: string[] = LANGUAGES.map((l) => l.tag);
 
 /* The renderer's contract, pinned on catalogues that exist only here, so
  * that a change of wording in copy/ never rewrites this fixture: placeholders
@@ -158,6 +160,15 @@ export const copyFixture = {
     [['fr-FR', 'en-US'], 'FR'], [['en-GB'], 'GB'], [['cs-CZ'], 'US'], [['en_US'], null],
   ] as [string[], string | null][]).map(([preferred, region]) => ({
     language: language, preferred: preferred, region: region, chain: catalogueChain(language, preferred, region),
+  }))),
+  // The language a cook who never chose reads, for a spread of devices:
+  // against the languages the apps offer, and against them with Czech, which
+  // no catalogue holds yet, so a second language is seen to be found.
+  systemLanguages: [LANGUAGE_TAGS, [...LANGUAGE_TAGS, 'cs']].flatMap((known) => ([
+    ['cs-CZ'], ['cs'], ['de-DE', 'cs-CZ'], ['en-AU'], [], ['fr-FR'], ['de-DE', 'en-GB', 'cs-CZ'],
+    ['en-x-1750'], ['en-US-x-1750', 'cs'], ['CS-cz'], [''],
+  ] as string[][]).map((preferred) => ({
+    preferred: preferred, known: known, language: systemLanguage(preferred, known),
   }))),
   // Which tags are the English of 1750: the subtag in any region and any
   // case, ahead of a further subtag, and not a longer or shorter number, a

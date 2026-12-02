@@ -369,8 +369,10 @@
 
     "controls.language": { "surface": "label", "note": "F6: the language picker in Settings (LANGUAGE.md section 6)." },
     "controls.language.more": { "surface": "more", "note": "F6: what the (i) beside Language opens." },
-    "language.en": { "surface": "segment", "note": "F6: a language’s own name, the same in every catalogue, so it can be found from any of them." },
-    "language.en1750": { "surface": "segment", "note": "F6: as language.en." },
+    "language.en": { "surface": "label", "note": "F6: a language’s own name, the same in every catalogue, so it can be found from any of them." },
+    "language.en1750": { "surface": "label", "note": "F6: as language.en." },
+    "language.cs": { "surface": "label", "note": "Czech, in its own name, as language.en." },
+    "language.system": { "surface": "label", "example": {"language": "English"}, "note": "The first entry of the language menu in Settings: the language of the phone or the browser, which a cook who never chose one reads. {language} is that language’s own name (language.en and the like), standing alone in the parenthesis." },
     "controls.alarm": { "surface": "label", "note": "Settings: which sound the alarm makes, three to choose from." },
     "controls.alarm.more": { "surface": "more", "note": "What the (i) beside Alarm sound opens. The two moments are the pull and the end of the cooling; the credit is for the hen’s two recordings, CC0, from freesound.org." },
     "controls.alarm.timer": { "surface": "segment", "note": "The default: a clockwork kitchen timer’s bell." },

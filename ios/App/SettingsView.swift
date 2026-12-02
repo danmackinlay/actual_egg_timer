@@ -65,20 +65,22 @@ struct SettingsView: View {
                 }
             }
 
-            // English, or the English of 1750. Named alike in both
-            // catalogues, so either can be found from the other.
+            // The phone's language, or one chosen: English, or the English
+            // of 1750, each in its own name, so any can be found from the
+            // others (LANGUAGE.md section 5). System is no choice, nil.
             Section {
                 InfoRow(name: about(.`controls.language`), more: [tr(.`controls.language.more`)]) {
                     Text(tr(.`controls.language`))
                 }
-                SegmentedChoice(
+                MenuChoice(
                     label: tr(.`controls.language`),
-                    choices: languages.map { (title: tr($0.name), tag: $0.tag) },
+                    choices: [(title: systemChoice, tag: nil)] + languages.map { (title: tr($0.name), tag: Optional($0.tag)) },
                     selection: Binding(
-                        get: { Copy.activeLocale },
+                        get: { LanguageChoice.shared.state.chosen },
                         set: { gesture.used(.setting); LanguageChoice.shared.pick($0) }
                     )
                 )
+                .accessibilityIdentifier("settings.language")
             }
 
             // The alarm's sound. Choosing one plays it.
@@ -310,6 +312,14 @@ struct SettingsView: View {
             return tr(.`learned.both`, ["tuned": .text(tuned), "pan": .text(measured)])
         }
         return tuned ?? measured ?? .none
+    }
+
+    /// "System (English)": the language the phone's resolve to, in its own
+    /// name.
+    private var systemChoice: Words {
+        let system = LanguageChoice.system
+        let name = languages.first { $0.tag == system }.map { tr($0.name) } ?? .none
+        return tr(.`language.system`, ["language": .text(name)])
     }
 
     /// The web's colophon, with its link to the source.

@@ -45,6 +45,7 @@ export const ELEMENTS = {
   unitPanWater: 'span', morePanWater: 'p', roomCoolField: 'div', roomTempCool: 'input',
   unitRoomCool: 'span', moreRoomCool: 'p', bowlFields: 'div', bowlLitres: 'input', unitBowl: 'span',
   coolingWaterField: 'div', coolingWater: 'input', unitCoolingWater: 'span', moreCoolingWater: 'p', unitsPeriod: 'p',
+  language: 'select',
 
   settingsForm: 'form', panelEgg: 'div', panelFrom: 'div', panelStart: 'div', panelCooling: 'div', settingsLink: 'a',
   actions: 'div', learned: 'section', tempRoom: 'input', startCold: 'input', startHot: 'input', startSous: 'input',
