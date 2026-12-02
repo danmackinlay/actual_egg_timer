@@ -11,7 +11,7 @@ import assert from 'node:assert/strict';
 
 import { SIZE_CLASSES, US_SIZE_CLASSES } from '../src/core/geometry.ts';
 import { DEFAULTS, LIMITS } from '../src/core/inputs.ts';
-import { DEFAULT_SETTINGS, carrySizeIndex, readChosenUnits, readSettings } from '../src/ui/settings.ts';
+import { DEFAULT_SETTINGS, carrySizeIndex, linkedLanguage, readChosenUnits, readSettings } from '../src/ui/settings.ts';
 
 test('nothing stored, or not an object: the defaults, a copy each time', () => {
   for (const raw of [null, undefined, 'x', 3, [1], true]) {
@@ -86,4 +86,17 @@ test('the iPhone\'s weighed egg is not the web\'s: a stored one is not read, and
   const read = readSettings({ weighedMass_g: 71.25, sizeIndex: -1 }, SIZE_CLASSES) as unknown as Record<string, unknown>;
   assert.equal('weighedMass_g' in read, false);
   assert.equal('weighedMass_g' in DEFAULT_SETTINGS, false);
+});
+
+test('a link names a language the app offers, by its tag or its language, or none', () => {
+  const known = ['en', 'en-x-1750', 'cs'];
+  assert.equal(linkedLanguage('?lang=cs', known), 'cs');
+  assert.equal(linkedLanguage('?lang=cs-CZ', known), 'cs');
+  assert.equal(linkedLanguage('?lang=CS', known), 'cs');
+  assert.equal(linkedLanguage('?lang=en-x-1750', known), 'en-x-1750');
+  assert.equal(linkedLanguage('?lang=en-AU', known), 'en');
+  assert.equal(linkedLanguage('?lang=cz', known), null);
+  assert.equal(linkedLanguage('?lang=', known), null);
+  assert.equal(linkedLanguage('', known), null);
+  assert.equal(linkedLanguage('?clock=1&lang=cs', known), 'cs');
 });
