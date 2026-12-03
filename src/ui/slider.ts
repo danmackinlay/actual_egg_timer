@@ -14,6 +14,7 @@ import { rangeWords } from '../core/wording.ts';
 import { t, tChosen } from './copy.ts';
 import { page } from './dom.ts';
 import { clampNumber } from './store.ts';
+import { TICK_GAP_PX, tickLayout } from './tickRows.ts';
 import { show } from './units.ts';
 
 /** The slider's reading: at the end of its heading, the peak yolk the level
@@ -151,7 +152,9 @@ function renderOddsBand(odds: OddsProfile | null): void {
   page().donenessOdds.style.setProperty('mask-image', mask);
 }
 
-/** One tick per doneness word, placed at its level. Once, at boot. */
+/** One tick per doneness word, placed at its level, and laid out again
+ *  whenever the slider's width or a word's changes: a narrower page, larger
+ *  text, another language. Once, at boot. */
 export function buildTicks(): void {
   for (const anchor of DONENESS_ANCHORS) {
     const span = document.createElement('span');
@@ -159,6 +162,9 @@ export function buildTicks(): void {
     page().donenessTicks.append(span);
   }
   labelTicks();
+  const watch = new ResizeObserver(layoutTicks);
+  watch.observe(page().donenessTicks);
+  page().donenessTicks.querySelectorAll('span').forEach((span) => watch.observe(span));
 }
 
 /** The ticks' words, in the language on screen. Again whenever it changes. */
@@ -167,4 +173,32 @@ export function labelTicks(): void {
   DONENESS_ANCHORS.forEach((anchor, i) => {
     if (spans[i] !== undefined) spans[i].textContent = t(anchor.key);
   });
+  layoutTicks();
+}
+
+/** The words in one row when each clears its neighbour, otherwise in two
+ *  (`tickLayout`), each centred on its level but held on the slider at its
+ *  ends; from the words' widths as drawn. */
+function layoutTicks(): void {
+  const ticks = page().donenessTicks;
+  const slider = ticks.parentElement;
+  if (slider === null) return;
+  const spans = ticks.querySelectorAll<HTMLSpanElement>('span');
+  const levels: number[] = [];
+  const centres: number[] = [];
+  const widths: number[] = [];
+  spans.forEach((span, i) => {
+    const level = DONENESS_ANCHORS[i]?.level ?? 0;
+    levels.push(level);
+    centres.push(level * ticks.clientWidth);
+    widths.push(span.getBoundingClientRect().width);
+  });
+  // The ticks are inset by half a thumb; the slider's own box is the room.
+  const left = -ticks.offsetLeft;
+  const laid = tickLayout(centres, widths, left, left + slider.clientWidth, TICK_GAP_PX);
+  spans.forEach((span, i) => {
+    const shift = laid.centres[i] - centres[i];
+    span.style.left = `calc(${levels[i] * 100}% + ${shift.toFixed(1)}px)`;
+  });
+  slider.classList.toggle('slider--two-rows', laid.twoRows);
 }

@@ -23,6 +23,10 @@ struct DonenessControl: View {
     /// the bracket and the doneness words are inset to.
     @Binding var thumbInset: CGFloat
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    /// Each doneness word's width as last drawn, by its index, and the
+    /// row's: what decides one row or two (`ticksCollide`).
+    @State private var tickWidths: [Int: CGFloat] = [:]
+    @State private var tickRowWidth: CGFloat = 0
 
     private var planner: Planner { model.planner }
 
@@ -106,19 +110,52 @@ struct DonenessControl: View {
     /// ticks are. The ends are held inside the track. A word is struck
     /// through, as on the web, only where the pan cannot deliver any of it:
     /// none of its positions lies outside the stripes (`anchorReachable`).
-    @ViewBuilder
+    /// In one row while every word clears its neighbour (`tickLayout`, from
+    /// the words as drawn), otherwise in two; always two at the
+    /// accessibility sizes.
     private func ticks(_ r: SliderReading) -> some View {
-        if dynamicTypeSize.isAccessibilitySize {
-            staggeredTicks(r)
-        } else {
-            oneRowOfTicks(r)
+        Group {
+            if dynamicTypeSize.isAccessibilitySize || ticksCollide {
+                staggeredTicks(r)
+            } else {
+                oneRowOfTicks(r)
+            }
         }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { tickRowWidth = $0 }
     }
 
-    /// The five words at the accessibility sizes: in two rows, Runny, Jammy
-    /// and Hard over Soft and Fudgy, so each has the room between every other
-    /// level and they can grow with the text. Up to the third accessibility
-    /// size, the largest at which no two words in a row meet on a phone.
+    /// Whether the words, as last drawn, would meet in one row: each middle
+    /// word centred on its level, the ends flush with the row's.
+    private var ticksCollide: Bool {
+        let widths = donenessAnchors.indices.compactMap { tickWidths[$0] }
+        guard widths.count == donenessAnchors.count, tickRowWidth > 0 else { return false }
+        let row = Double(tickRowWidth)
+        let inset = Double(thumbInset)
+        let centres = donenessAnchors.indices.map { i -> Double in
+            if i == 0 { return 0 }
+            if i == donenessAnchors.count - 1 { return row }
+            return inset + donenessAnchors[i].level * (row - 2 * inset)
+        }
+        return tickLayout(
+            centres: centres, widths: widths.map { Double($0) }, left: 0, right: row, gap: tickGapPt
+        ).twoRows
+    }
+
+    /// A doneness word at its own width, struck through where the pan
+    /// cannot deliver it; its width is kept for `ticksCollide`.
+    private func tickWord(_ i: Int, _ r: SliderReading) -> some View {
+        let blocked = tickBlocked(i, r)
+        return Text(tr(donenessAnchors[i].key))
+            .strikethrough(blocked)
+            .opacity(blocked ? 0.5 : 1)
+            .fixedSize()
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { tickWidths[i] = $0 }
+    }
+
+    /// The five words in two rows: Runny, Jammy and Hard over Soft and
+    /// Fudgy, so each has the room between every other level and they can
+    /// grow with the text. Up to the third accessibility size, the largest
+    /// at which no two words in a row meet on a phone.
     private func staggeredTicks(_ r: SliderReading) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             tickRow([0, 2, 4], r)
@@ -142,17 +179,15 @@ struct DonenessControl: View {
                     let span = geo.size.width - 2 * inset
                     ZStack(alignment: .topLeading) {
                         ForEach(indices, id: \.self) { i in
-                            let anchor = donenessAnchors[i]
-                            let blocked = tickBlocked(i, r)
-                            let word = Text(tr(anchor.key)).strikethrough(blocked).opacity(blocked ? 0.5 : 1)
                             if i == 0 {
-                                word.frame(maxWidth: .infinity, alignment: .leading)
+                                tickWord(i, r).frame(maxWidth: .infinity, alignment: .leading)
                             } else if i == donenessAnchors.count - 1 {
-                                word.frame(maxWidth: .infinity, alignment: .trailing)
+                                tickWord(i, r).frame(maxWidth: .infinity, alignment: .trailing)
                             } else {
-                                word
-                                    .fixedSize()
-                                    .position(x: inset + CGFloat(anchor.level) * span, y: geo.size.height / 2)
+                                tickWord(i, r)
+                                    .position(
+                                        x: inset + CGFloat(donenessAnchors[i].level) * span, y: geo.size.height / 2
+                                    )
                             }
                         }
                     }
@@ -160,38 +195,16 @@ struct DonenessControl: View {
             }
     }
 
-    /// The five words in one row, at the sizes under the accessibility ones.
+    /// The five words in one row, while each clears its neighbour. Each
+    /// sits under its level, so in one row they cannot grow past the room
+    /// between levels; past it they take two rows (`staggeredTicks`).
+    /// VoiceOver hears the level as the slider's value.
     private func oneRowOfTicks(_ r: SliderReading) -> some View {
-        GeometryReader { geo in
-            let inset = thumbInset
-            let span = geo.size.width - 2 * inset
-            ZStack(alignment: .topLeading) {
-                ForEach(donenessAnchors.indices, id: \.self) { i in
-                    let anchor = donenessAnchors[i]
-                    let blocked = tickBlocked(i, r)
-                    let word = Text(tr(anchor.key)).strikethrough(blocked).opacity(blocked ? 0.5 : 1)
-                    if i == 0 {
-                        word.frame(maxWidth: .infinity, alignment: .leading)
-                    } else if i == donenessAnchors.count - 1 {
-                        word.frame(maxWidth: .infinity, alignment: .trailing)
-                    } else {
-                        word
-                            .fixedSize()
-                            .position(x: inset + CGFloat(anchor.level) * span, y: 8)
-                    }
-                }
-            }
-        }
-        .frame(height: 16)
-        .appFont(.caption2)
-        // Each word sits under its level, so in one row the words cannot
-        // grow past the room between levels, or they overlap each other and
-        // the texture under them; the accessibility sizes take two rows
-        // (`staggeredTicks`). VoiceOver hears the level as the slider's
-        // value.
-        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
-        .foregroundStyle(.secondary)
-        .accessibilityHidden(true)
+        tickRow(Array(donenessAnchors.indices), r)
+            .frame(minHeight: 16)
+            .appFont(.caption2)
+            .foregroundStyle(.secondary)
+            .accessibilityHidden(true)
     }
 
     /// Whether the word at `index` is out of the pan's reach: over the
