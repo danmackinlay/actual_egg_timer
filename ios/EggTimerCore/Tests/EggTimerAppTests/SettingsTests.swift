@@ -125,13 +125,26 @@ struct SettingsTests {
     @Test func theUnitsSwitchToImperialMovesOnlyModernEnglishInto1750() {
         let english = LanguageState(chosen: "en"), period = LanguageState(chosen: periodLanguage)
         let other = LanguageState(chosen: "xx")
-        #expect(effectiveLanguage(.fresh) == defaultLanguage)
+        #expect(effectiveLanguage(.fresh, system: defaultLanguage) == defaultLanguage)
         for state in [LanguageState.fresh, english] {
-            #expect(languageAfterFlip(state, .metricToImperial) == period)
+            #expect(languageAfterFlip(state, .metricToImperial, system: defaultLanguage) == period)
         }
-        for state in [period, other] { #expect(languageAfterFlip(state, .metricToImperial) == state) }
+        for state in [period, other] {
+            #expect(languageAfterFlip(state, .metricToImperial, system: defaultLanguage) == state)
+        }
         for state in [LanguageState.fresh, english, period, other] {
-            #expect(languageAfterFlip(state, .imperialToMetric) == state, "back to metric leaves it")
+            #expect(languageAfterFlip(state, .imperialToMetric, system: defaultLanguage) == state, "back to metric leaves it")
         }
+    }
+
+    @Test func aCookWhoNeverChoseReadsThePhonesLanguageAndTheSwitchFollowsIt() {
+        // A phone in a language that is not English: Imperial leaves it alone.
+        #expect(effectiveLanguage(.fresh, system: "xx") == "xx")
+        #expect(languageAfterFlip(.fresh, .metricToImperial, system: "xx") == .fresh)
+        // A cook who chose English in it is moved as any English cook is.
+        let english = LanguageState(chosen: "en")
+        #expect(languageAfterFlip(english, .metricToImperial, system: "xx") == LanguageState(chosen: periodLanguage))
+        // A choice stands over the phone's.
+        #expect(effectiveLanguage(LanguageState(chosen: periodLanguage), system: "xx") == periodLanguage)
     }
 }

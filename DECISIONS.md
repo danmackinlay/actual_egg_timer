@@ -1164,3 +1164,33 @@ Decided by the owner, 21 November 2026:
     stable runner. With 26.1 the floor there is no fallback: the
     time-sensitive notifications, their entitlement and what keeps them go,
     with any code kept for an older iOS.
+
+Decided by the owner, 30 November 2026:
+
+161. **After Czech, German, then Japanese** ("Note German, then Japanese as
+    our order"). German for its cooks, who would care most: a soft egg
+    boiled "by feel" is a national joke (Loriot's *Das Frühstücksei*), and
+    its compounds test the small surfaces' length budgets. Japanese for the
+    yolk (onsen tamago, hanjuku, the ramen egg on ice), once the length
+    budgets measure width rather than characters: a Japanese character is
+    about twice a Latin letter's width. The German slyly references Loriot
+    (the owner: "add an intent to slyly reference Loriot in the DE
+    translation"): one nod, in a place where the words are already about
+    timing by feel, such as Help's getting reliable eggs (`help.reliable.*`)
+    with "nach Gefühl" against the clock. It reads as plain advice to a cook
+    who has never seen the sketch, names neither it nor Loriot, and quotes
+    no more than a phrase. The German reviewer says whether it lands.
+162. **A cook reports a problem by email**, from a link at the end of Help
+    and, while a language other than English is chosen, one under the
+    language menu. The link opens a draft in the cook's own mail app,
+    filled in with the app's version, its language and the platform, which
+    the cook sees and can edit before sending; nothing new on the server.
+
+Decided by the owner, 2 December 2026:
+
+163. **The altitude reaches 6000 m** ("make sure that we go high enough to
+    reach any big name, famous high altitude places. Let's not be crazy
+    though. They're not going to be boiling eggs in space"): Everest Base
+    Camp (5364 m), the highest towns and the top of Kilimanjaro (5895 m),
+    not the climbers' camps above. Cooks had complained that 5000 m stopped
+    short of Everest Base Camp.

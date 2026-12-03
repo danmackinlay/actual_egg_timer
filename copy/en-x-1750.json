@@ -306,7 +306,7 @@
     "alarm.pull.bodyBowl": { "text": "Commit them at once to the basin; for heat, though withdrawn from the fire, is not yet withdrawn from the egg." },
     "alarm.cooled.title": { "text": "Cooling ended" },
     "alarm.pull.bodyCounter": { "text": "Take them from the water, and let them cool in the open air." },
-    "alarm.pull.bodyEggCup": { "text": "Commit them at once to their cups, and open them so soon as they are set upon the table." },
+    "alarm.pull.bodyEggCup": { "text": "Commit them at once to their cups; I shall tell you when to break them at the convenient end." },
     "alarm.probe.title": { "text": "Now the probe" },
 
     "readout.alarm.denied": { "text": "notices are forbidden; keep the app open" },

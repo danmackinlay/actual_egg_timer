@@ -1,4 +1,5 @@
 import Foundation
+import Observation
 import EggTimerCore
 import EggTimerCopy
 import EggTimerShared
@@ -13,6 +14,7 @@ import EggTimerShared
 /// when the cook changes the system on screen and never for a default.
 /// Nothing here touches the units: a change of language never changes them.
 @MainActor
+@Observable
 public final class LanguageChoice {
     public static let shared = LanguageChoice()
 
@@ -21,8 +23,10 @@ public final class LanguageChoice {
     /// take one (`-uiLanguage`, DebugLog.swift).
     private static let key = StoreRegistry.languageState.key
 
+    /// Observed, so the picker shows "System" or a choice as it changes,
+    /// even when the words on screen do not.
     public private(set) var state = LanguageState.fresh
-    private var observer: NSObjectProtocol?
+    @ObservationIgnored private var observer: NSObjectProtocol?
 
     private init() {}
 
@@ -34,20 +38,21 @@ public final class LanguageChoice {
         if let tag = DebugLog.language, languageTags.contains(tag) {
             state = LanguageState(chosen: tag)
         }
-        Copy.use(effectiveLanguage(state))
+        Copy.use(effectiveLanguage(state, system: Self.system))
         guard observer == nil else { return }
         // Posted synchronously from the main actor, so the block runs there.
         observer = NotificationCenter.default.addObserver(forName: .unitsFlipped, object: nil, queue: nil) { note in
             guard let raw = note.userInfo?["flip"] as? String, let flip = UnitsFlip(rawValue: raw) else { return }
             MainActor.assumeIsolated {
-                LanguageChoice.shared.set(languageAfterFlip(LanguageChoice.shared.state, flip))
+                LanguageChoice.shared.set(languageAfterFlip(LanguageChoice.shared.state, flip, system: LanguageChoice.system))
             }
         }
     }
 
-    /// The cook's pick in the picker. Choosing English leaves 1750 and keeps
-    /// °F; it is the only way out of 1750.
-    public func pick(_ tag: String) {
+    /// The cook's pick in the picker, or nil for "System". Choosing English
+    /// or System leaves 1750 and keeps °F; they are the only ways out of
+    /// 1750.
+    public func pick(_ tag: String?) {
         set(LanguageState(chosen: tag))
     }
 
@@ -55,7 +60,16 @@ public final class LanguageChoice {
         guard next != state else { return }
         state = next
         Self.write(next)
-        Copy.use(effectiveLanguage(next))
+        Copy.use(effectiveLanguage(next, system: Self.system))
+    }
+
+    /// The language a cook who never chose reads, "System" in the picker:
+    /// the first of the phone's languages the app offers, or English
+    /// (`systemLanguage`). `Locale.preferredLanguages` follows iOS's own
+    /// per-app language, once the app declares more than one localization,
+    /// and a change of that relaunches the app.
+    public static var system: String {
+        systemLanguage(preferred: Locale.preferredLanguages)
     }
 
     private static func read() -> LanguageState {
@@ -77,7 +91,8 @@ public final class LanguageChoice {
 public let languageTags: [String] = languages.map(\.tag)
 
 /// Which catalogue the cook reads: the cook's pick, or 1750 put there by the
-/// units switch, or nil for the default, kept apart from it as the units are.
+/// units switch, or nil for "System", the phone's languages, kept apart from
+/// a choice as the units are.
 public struct LanguageState: Sendable, Equatable {
     public let chosen: String?
 
@@ -104,16 +119,17 @@ func readLanguageState(_ raw: Any?, known: [String]) -> LanguageState {
     return LanguageState(chosen: chosen)
 }
 
-/// The catalogue on screen.
-public func effectiveLanguage(_ state: LanguageState) -> String {
-    state.chosen ?? defaultLanguage
+/// The catalogue on screen: the cook's choice, or for a cook who never made
+/// one, `system`, the language the phone's resolve to (`systemLanguage`).
+public func effectiveLanguage(_ state: LanguageState, system: String) -> String {
+    state.chosen ?? system
 }
 
 /// The language after the cook's own switch of units: metric to Imperial in
-/// modern English goes into 1750; anything else leaves it, and the cook
-/// leaves 1750 with the picker.
-func languageAfterFlip(_ state: LanguageState, _ flip: UnitsFlip) -> LanguageState {
-    let tag = effectiveLanguage(state)
+/// modern English, the phone's as much as one chosen, goes into 1750;
+/// anything else leaves it, and the cook leaves 1750 with the picker.
+func languageAfterFlip(_ state: LanguageState, _ flip: UnitsFlip, system: String) -> LanguageState {
+    let tag = effectiveLanguage(state, system: system)
     guard flip == .metricToImperial, languageOf(tag) == "en", !isPeriod(tag) else { return state }
     return LanguageState(chosen: periodLanguage)
 }

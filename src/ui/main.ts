@@ -17,7 +17,7 @@
  *  port of a host, and the site that ships, served here on another
  *  (`npm run serve:site`), asks for nothing it does not have. */
 import { boot } from './app.ts';
-import { applyCopy, loadCopy } from './copy.ts';
+import { LINK_LANGUAGE, SYSTEM_LANGUAGE, applyCopy, loadCopy } from './copy.ts';
 import { fillLanguages } from './controls.ts';
 import { effectiveLanguage } from './settings.ts';
 import { isDevHost } from './now.ts';
@@ -36,7 +36,7 @@ async function devTools(): Promise<void> {
   }
 }
 
-await Promise.all([loadCopy(effectiveLanguage(loadLanguage())), loadPopulation(), devTools()]);
+await Promise.all([loadCopy(LINK_LANGUAGE ?? effectiveLanguage(loadLanguage(), SYSTEM_LANGUAGE)), loadPopulation(), devTools()]);
 fillSources(document);
 fillLanguages(document);
 applyCopy(document);

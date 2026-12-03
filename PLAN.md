@@ -14,10 +14,12 @@ and the map of the documents are `CLAUDE.md`.
    chains than the recovery check's: publishing refuses a fit whose R-hat is
    1.01 or more (133). CI's `fit` job is off until then (`if: false` in
    `.github/workflows/verify.yml`): turn it back on with the first fit.
-2. **Czech (F5)**, when the owner's friend can review it. Add it to the
-   picker in both apps, which becomes a menu, and `cs` to
-   `CFBundleLocalizations` (`LANGUAGE.md` §5). Hand the reviewer wording that
-   will not move again.
+2. **Czech (F5)**: a machine draft is on the branch `czech-draft`, with
+   `cs` in the language menu and in `CFBundleLocalizations`; it merges
+   once the owner's friend has read it on screen, on a hosted test deploy
+   of the branch (`LANGUAGE.md` §5). The reviewer's questions are
+   `.claude/reports/czech-review.md`. German, then Japanese, follow it
+   (`DECISIONS.md` 161).
 3. **Fold iOS's `PhaseActions` into the readout.** It keeps a layout per
    phase, though its words are already the readout's; the rest of `Cook` is
    core's `CookState`, stepped.
@@ -89,6 +91,12 @@ and the map of the documents are `CLAUDE.md`.
     device), then cap the column at 512 pt (`.frame(maxWidth: 512)`), and
     see whether Settings' and Help's forms need it. Portrait and
     iPhone-only stay; one layout (UI.md).
+16. **Report a problem** (`DECISIONS.md` 162), in both apps: a `mailto:`
+    link at the end of Help, and "Report a translation problem" under the
+    language menu while a language other than English is chosen. The draft
+    names the app's version, its language and the platform, and the
+    language menu's names the language. Its words are keys; the privacy
+    page says what the draft carries. Waits for the address.
 
 Not until the owner asks: the words in place from `copy:edit`, each key linked
 to the web screens that show it and a draft previewed there (a preview build
@@ -125,6 +133,9 @@ first, with their own shape, composition and shell (34).
    with the words approved, `npm run ios:shots` again and both sizes uploaded in App Store
    Connect. A Lock Screen shot of the Live Activity can only be taken by
    hand (Simulator, Device > Lock).
+
+7. **The address problem reports go to** (`DECISIONS.md` 162).
+   `forgetmyeggs@` is for deleting shared eggs.
 
 Waiting on someone else: the Czech review, by the owner's friend.
 

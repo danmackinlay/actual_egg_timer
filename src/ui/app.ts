@@ -49,6 +49,7 @@ import { activePopulation } from './population.ts';
 import { setStepRule, wireSteppers } from './stepper.ts';
 import { openCooks, openPans, openSettings, sweepStorage } from './store.ts';
 import { APP_VERSION } from './version.ts';
+import { LINK_LANGUAGE } from './copy.ts';
 import { measure, useUnits } from './units.ts';
 import { learnBehind } from './effects.ts';
 import type { Model } from './model.ts';
@@ -95,6 +96,17 @@ function standDown(): void {
   wait();
 }
 
+/** The link's language, until the app has taken it. */
+let linkPending = LINK_LANGUAGE;
+
+/** `?lang=` gone from the address once taken, so a bookmark or a copied
+ *  address does not undo a later pick. */
+function dropLinkFromAddress(): void {
+  const url = new URL(location.href);
+  url.searchParams.delete('lang');
+  history.replaceState(history.state, '', url.href);
+}
+
 /** Whether the page's own events are wired: once, the first time it owns
  *  the app. */
 let wired = false;
@@ -117,7 +129,15 @@ function own(reloaded: boolean): void {
     settings: openSettings(sizeClasses), pans: openPans(), cooks: openCooks(), learner: learner,
     sharing: openSharing({ log: () => learner.keptState().log, finalCount: finalNow }),
   };
-  const settings = stores.settings.load();
+  // A link's language (`?lang=cs`) is the cook's pick, as if made in the
+  // menu: stored, so a reload keeps it, and taken once, so a later pick wins.
+  let settings = stores.settings.load();
+  if (linkPending !== null) {
+    settings = { ...settings, language: { chosen: linkPending } };
+    stores.settings.save(settings);
+    linkPending = null;
+    dropLinkFromAddress();
+  }
   useUnits(settings.unitsChosen);
   // For the egg's record: this build, and the population of the prior.
   const initial: Model = {
@@ -129,7 +149,7 @@ function own(reloaded: boolean): void {
   wired = true;
   // The language picker follows the words on screen, not each frame: they
   // change only once a new catalogue is in (effects.ts, `followLanguage`).
-  applyLanguageToDom();
+  applyLanguageToDom(settings.language);
   // From here on every change to the page is a message (send.ts).
   startRunner(stores, initial);
   restoreCook(reloaded);

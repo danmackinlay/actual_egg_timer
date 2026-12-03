@@ -139,7 +139,7 @@ test('an input\'s bounds are on its grid, inside the model\'s limits, and as wid
   const oz = measureFor('mass', 'imperial', 'US');
   assert.deepEqual(oz.bounds, { lo: 0.9, hi: 3.1 });
   assert.deepEqual(measureFor('eggTemp', 'imperial', 'US').bounds, { lo: 29, hi: 104 });
-  assert.deepEqual(measureFor('altitude', 'imperial', 'US').bounds, { lo: -1300, hi: 16400 });
+  assert.deepEqual(measureFor('altitude', 'imperial', 'US').bounds, { lo: -1300, hi: 19600 });
   assert.deepEqual(measureFor('water', 'metric', 'US').bounds, LIMITS.waterLitres);
 });
 

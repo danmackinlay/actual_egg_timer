@@ -166,7 +166,13 @@ locale's time style and spaces with U+202F). The choices:
   ignores the region** (the owner, 27 September): a Czech UI formats as
   `cs-CZ` everywhere, so cs in the US writes "1 234,5", because the words
   around the number are Czech. English is not such a language, because CLDR
-  has English writing numbers a dozen ways by region. A private-use subtag
+  has English writing numbers a dozen ways by region. German is between
+  the two: a German UI formats as `de-DE` ("1.234,5", "15:05") in any
+  region but the two that write German numbers their own way and on which
+  both platforms agree, Switzerland and Liechtenstein, which keep theirs
+  (`de-CH`, "1'234.5"; `OWN_REGIONS`). Austria formats as `de-DE`: CLDR 48
+  groups `de-AT` with a space and Foundation with a point, and the two apps
+  must print the same. A private-use subtag
   (`x-1750`) is dropped, since it is a register and not a format.
 - **The phone's own 12/24-hour setting** rides along on iOS as `-u-hc-h23`
   (or `h12`) when it differs from the region's, so an Australian iPhone set
@@ -190,9 +196,14 @@ locale's time style and spaces with U+202F). The choices:
 | en-BR | "3:05 PM" and "1,234.5" | "15:05" and "1.234,5" | "15:05" and "1.234,5" | not pinned |
 | cs-US, cs-GB (a Czech UI abroad) | "1 234,5" (by language) | not measured | "1,234.5" (by region); cs-US also a 12-hour clock | never formatted in: a Czech UI's tag is `cs-CZ` in any region, "1 234,5" and "15:05" on both; pinned |
 | cs-CZ-u-hc-h12 | "3:05 odp." | "3:05 odp." | "15:05" (`DateFormatter` ignores `hc` for cs) | not pinned; only iOS asks for it |
+| de-AU, de-US, de-GB (a German UI abroad) | "1.234,5" (by language) | not measured | "1,234.5" (by region); de-AU and de-US also a 12-hour clock | never formatted in: the tag is `de-DE`; pinned |
+| de-AT | "1 234,5" (U+00A0) | not measured | "1.234,5" | never formatted in: the tag is `de-DE`; pinned |
+| de-DE-u-hc-h12 | "3:05 PM" | not measured | "3:05 nachm." | not pinned; only iOS asks for it |
 
-Pinned, and agreeing: en-US, en-GB and cs-CZ, which are the supported set,
-and en, en-AU, en-DE, en-CZ, cs, en-US-u-hc-h23 and en-GB-u-hc-h12, with the
+Measured for German on 3 December with Node (ICU 78.3, CLDR 48) and
+Foundation on macOS 26. Pinned, and agreeing: en-US, en-GB, cs-CZ and
+de-DE, which are the supported set,
+and en, en-AU, en-DE, en-CZ, cs, de, de-CH, de-LI, en-US-u-hc-h23 and en-GB-u-hc-h12, with the
 tag each app derives from a language, a region and an hour cycle followed
 through to the text (`derived`). Safari matches every pinned case: all 1205
 cases in `fixtures/format.json`, run through the web's core in Safari, print
@@ -405,10 +416,11 @@ The tests then ask for what the row names:
 - a language core has no plural rule for needs one, in `pluralCategory`
   and its Swift twin with rows in `fixtures/copy.json` (§2), and one that
   writes numbers one way wherever it is read, its region in
-  `OWN_CONVENTION` (`src/core/format.ts`). Czech has both.
+  `OWN_CONVENTION` (`src/core/format.ts`), with any region that keeps its
+  own in `OWN_REGIONS`. Czech and German have both.
 
-**The first one is Czech** (`DECISIONS.md` 15). A friend of the owner will
-review it. Czech is a harder test of the machinery than German would have been,
+**The first one is Czech** (`DECISIONS.md` 15), then German, then Japanese
+(161), the German with one sly nod to Loriot that 161 describes. A friend of the owner will review the Czech. Czech is a harder test of the machinery than German would have been,
 in three ways:
 
 - **It has four plural categories, one of them for fractions.** `Intl` gives
@@ -443,6 +455,14 @@ phrases, not adjectives, and *na hniličku* ("slightly soft-set") is a Czech pla
 on the scale that English has no word for. The reviewer places them. Neither
 the machine drafting the Czech nor this file does.
 
+**German** is a machine draft that waits for its reviewer, as Czech does.
+It calls the cook *du*, as German cooking apps and recipe sites do, and
+quotes a button by name in „…“. `midSentence` lower-cases a word set
+mid-sentence, which German nouns would not survive, so its doneness words
+are adjectives (*weich*, *fest*, *hart*), and so is any the reviewer puts
+in their place. Its one nod to Loriot (`DECISIONS.md` 161) is the first
+sentence of `help.reliable.intro`.
+
 **Doneness words are not translated. They are matched.** *Na hniličku*,
 *mollet*, *jammy* and *soft* are culturally placed, not synonyms. Each language picks its
 own words for the five anchors, and the anchors stay at the same dose. The
@@ -450,13 +470,26 @@ per-cook taste offset absorbs the remaining difference for each cook. Pooled
 data can then show whether "soft" in one language sits somewhere else on the
 dose scale than in another (§6).
 
-**With a second language the choice becomes a menu** (the owner). It lists
-first "System (Čeština)" and the like, following the phone's or browser's
-language, then every language in its own name, with the English of 1750
-under English. The web uses a `<select>`. iOS uses a menu-style `Picker`
-that follows iOS's own per-app language setting, which appears once the app
-declares several localizations (`cs` in `CFBundleLocalizations`,
-`ios/project.yml`).
+**The choice is a menu** (the owner). It lists first "System (English)",
+`language.system` with the language's own name standing alone in the
+parenthesis, then every language in its own name, in `LANGUAGES`' order,
+with the English of 1750 under English. System is no choice: it is stored
+as a null `chosen`, and a cook who never chose reads it. It resolves by
+`systemLanguage`, in core and fixtured: the first of the device's
+languages, most wanted first, whose language the apps offer, never the
+English of 1750, which no device asks for, and otherwise English. A
+regional English resolves to English, and its words still come from
+`catalogueChain`. The units switch reads the language on screen, so
+Imperial takes a cook reading the system's English into 1750 as it takes
+one who chose English.
+
+- **The web** uses a `<select>`, `#language`, and reads
+  `navigator.languages` once, at load.
+- **iOS** uses a `MenuChoice`, `settings.language`, and reads
+  `Locale.preferredLanguages`, which follows iOS's own per-app language
+  setting. That setting appears once the app declares several
+  localizations (`cs` in `CFBundleLocalizations`, `ios/project.yml`), and a
+  change of it relaunches the app.
 
 **Quality bar.** A translation can be drafted by machine. It does not ship until
 someone who speaks the language, and cooks, has read it on the screen.
@@ -479,7 +512,8 @@ lacks falls back to `en`, English's plural rule with it; the twins may lag
 the English (`DECISIONS.md` 116).
 
 **In and out.** The picker in Settings has a row, *English (1750)*, under
-English; choosing *English* leaves it, and keeps °F. A cook reading
+English; choosing *English*, or *System* where the system's language is
+English, leaves it, and keeps °F. A cook reading
 English who flips Metric to Imperial goes into 1750 too; flipping back
 changes nothing about the language (`DECISIONS.md` 77), and changing the
 language never touches the units. In an English UI one line under the

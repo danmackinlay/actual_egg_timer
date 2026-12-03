@@ -71,6 +71,7 @@ function wordsRepo(): Repo {
     'copy/en.json': catalogue('en', EN),
     'copy/en-US.json': catalogue('en-US', US),
     'copy/en-x-1750.json': catalogue('en-x-1750', { b: { text: 'Lid upon' } }),
+    'copy/de.json': catalogue('de', { a: { text: 'Topf' }, b: { text: 'Deckel' } }),
     'copy/en.notes.json': JSON.stringify({ notes: { a: { surface: 'button' }, b: { surface: 'body' }, c: { surface: 'button', example: { n: 2 } } } }),
     'test/data/surfaces.json': JSON.stringify({ button: { budget: 12, about: 'a button' }, body: { about: 'prose' } }),
     'fixtures/words.json': '{ "a": "Pan" }\n',

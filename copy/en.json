@@ -372,6 +372,8 @@
     "controls.language.more": { "text": "English (1750) is English as Samuel Johnson wrote it. I switch to it when you pick Imperial. Pick English to keep Imperial in today’s English." },
     "language.en": { "text": "English" },
     "language.en1750": { "text": "English (1750)" },
+    "language.de": { "text": "Deutsch" },
+    "language.system": { "text": "System ({language})" },
     "controls.alarm": { "text": "Alarm sound" },
     "controls.alarm.more": { "text": "What you hear when it’s time to take the eggs out, and when they’ve cooled. Choose one to hear it. The hen’s calls were recorded by Jofae and Rudmer Rotteveel, who share them on Freesound." },
     "controls.alarm.timer": { "text": "Wind-up timer" },

@@ -353,6 +353,8 @@ export interface CopyKeyArgs {
   'controls.language.more': never;
   'language.en': never;
   'language.en1750': never;
+  'language.de': never;
+  'language.system': 'language';
   'controls.alarm': never;
   'controls.alarm.more': never;
   'controls.alarm.timer': never;
