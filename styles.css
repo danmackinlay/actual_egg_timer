@@ -472,6 +472,11 @@ body:not([data-start="sous"]) #certaintyMore { margin-top: calc(8px + var(--cert
   white-space: nowrap;
 }
 .slider__ticks span.blocked { text-decoration: line-through; opacity: 0.5; }
+/* Two rows when one would collide (src/ui/tickRows.ts): the second and
+   fourth word a line under the rest, each word then with the room between
+   every other level, and the slider a line taller to hold them. */
+.slider--two-rows { height: calc(72px + 0.9375rem); }
+.slider--two-rows .slider__ticks span:nth-child(even) { top: 1.25em; }
 
 .value { margin: 0; font-size: 0.875rem; color: var(--dim); }
 .value--note { margin-top: 2px; }
