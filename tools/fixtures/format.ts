@@ -25,8 +25,8 @@ import { type CatalogueJson, english } from './english.ts';
  * and no Czech words - rendered in cs-CZ, which is the machinery a Czech
  * catalogue will use, end to end, before there is a word of Czech to use it
  * with. */
-const FORMAT_SUPPORTED = ['en-US', 'en-GB', 'cs-CZ'];
-const FORMAT_ALSO = ['en', 'en-AU', 'en-DE', 'en-CZ', 'cs', 'en-US-u-hc-h23', 'en-GB-u-hc-h12'];
+const FORMAT_SUPPORTED = ['en-US', 'en-GB', 'cs-CZ', 'de-DE'];
+const FORMAT_ALSO = ['en', 'en-AU', 'en-DE', 'en-CZ', 'cs', 'de', 'de-CH', 'de-LI', 'en-US-u-hc-h23', 'en-GB-u-hc-h12'];
 const FORMAT_LOCALES = [...FORMAT_SUPPORTED, ...FORMAT_ALSO];
 
 const FORMAT_NUMBERS: [number, number][] = [
@@ -111,6 +111,8 @@ export const formatFixture = {
     ['en', 'GB', null], ['en', 'US', null], ['cs', 'CZ', null], ['en', 'CZ', null], ['cs', 'US', null],
     ['cs', 'GB', null], ['cs', 'DE', null], ['cs', null, null], ['en', 'DE', null], ['en', 'US', 'h23'],
     ['en', 'GB', 'h12'], ['en', 'AU', 'h23'],
+    ['de', 'DE', null], ['de', 'AT', null], ['de', 'CH', null], ['de', 'LI', null], ['de', 'AU', null],
+    ['de', 'US', null], ['de', null, null], ['de', 'AU', 'h23'],
   ] as [string, string | null, HourCycle | null][]).map(([ui, region, hc]) => {
     const tag = formattingLocale(ui, region, hc);
     return {
@@ -121,12 +123,12 @@ export const formatFixture = {
       withSeconds: formatTimeOfDay(tag, 9 * 3600 + 5 * 60 + 9, true),
     };
   }),
-  formattingLocale: ['en', 'cs', 'en-x-1750', 'en-GB-x-1750', 'CS', '', 'english'].flatMap((ui) =>
-    ['US', 'GB', 'CZ', 'DE', 'gb', '150', null, 'GBR', 'U1'].flatMap((region) =>
+  formattingLocale: ['en', 'cs', 'de', 'en-x-1750', 'en-GB-x-1750', 'CS', 'DE-ch', '', 'english'].flatMap((ui) =>
+    ['US', 'GB', 'CZ', 'DE', 'AT', 'CH', 'ch', 'LI', 'gb', '150', null, 'GBR', 'U1'].flatMap((region) =>
       HOUR_CYCLES.map((hc) => ({
         uiLanguage: ui, region: region, hourCycle: hc, tag: formattingLocale(ui, region, hc),
       })))),
-  plural: ['en', 'cs'].flatMap((locale) => [
+  plural: ['en', 'cs', 'de'].flatMap((locale) => [
     [1, 0], [1, 1], [1, 2], [2, 0], [2, 2], [5, 0], [1.5, 1], [1.5, 2], [0, 0], [0, 2], [21, 0],
   ].map(([n, v]) => ({ locale: locale, n: n, fractionDigits: v, category: pluralCategory(locale, n, v) }))),
   // Every quantity a cook reads, in both systems, in every supported locale:

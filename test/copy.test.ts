@@ -131,7 +131,7 @@ test('the pseudo\'s forms, spelled out: 0, 5, 21 and 22 are other; 1.5 is many',
 });
 
 test('a language with no rule gets other, the one form every message has', () => {
-  assert.equal(pluralCategory('de', 1), 'other');
+  assert.equal(pluralCategory('fr', 1), 'other');
   assert.equal(pluralCategory('en', NaN), 'other');
 });
 

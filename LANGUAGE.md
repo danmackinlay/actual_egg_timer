@@ -166,7 +166,13 @@ locale's time style and spaces with U+202F). The choices:
   ignores the region** (the owner, 27 September): a Czech UI formats as
   `cs-CZ` everywhere, so cs in the US writes "1 234,5", because the words
   around the number are Czech. English is not such a language, because CLDR
-  has English writing numbers a dozen ways by region. A private-use subtag
+  has English writing numbers a dozen ways by region. German is between
+  the two: a German UI formats as `de-DE` ("1.234,5", "15:05") in any
+  region but the two that write German numbers their own way and on which
+  both platforms agree, Switzerland and Liechtenstein, which keep theirs
+  (`de-CH`, "1'234.5"; `OWN_REGIONS`). Austria formats as `de-DE`: CLDR 48
+  groups `de-AT` with a space and Foundation with a point, and the two apps
+  must print the same. A private-use subtag
   (`x-1750`) is dropped, since it is a register and not a format.
 - **The phone's own 12/24-hour setting** rides along on iOS as `-u-hc-h23`
   (or `h12`) when it differs from the region's, so an Australian iPhone set
@@ -190,9 +196,14 @@ locale's time style and spaces with U+202F). The choices:
 | en-BR | "3:05 PM" and "1,234.5" | "15:05" and "1.234,5" | "15:05" and "1.234,5" | not pinned |
 | cs-US, cs-GB (a Czech UI abroad) | "1 234,5" (by language) | not measured | "1,234.5" (by region); cs-US also a 12-hour clock | never formatted in: a Czech UI's tag is `cs-CZ` in any region, "1 234,5" and "15:05" on both; pinned |
 | cs-CZ-u-hc-h12 | "3:05 odp." | "3:05 odp." | "15:05" (`DateFormatter` ignores `hc` for cs) | not pinned; only iOS asks for it |
+| de-AU, de-US, de-GB (a German UI abroad) | "1.234,5" (by language) | not measured | "1,234.5" (by region); de-AU and de-US also a 12-hour clock | never formatted in: the tag is `de-DE`; pinned |
+| de-AT | "1 234,5" (U+00A0) | not measured | "1.234,5" | never formatted in: the tag is `de-DE`; pinned |
+| de-DE-u-hc-h12 | "3:05 PM" | not measured | "3:05 nachm." | not pinned; only iOS asks for it |
 
-Pinned, and agreeing: en-US, en-GB and cs-CZ, which are the supported set,
-and en, en-AU, en-DE, en-CZ, cs, en-US-u-hc-h23 and en-GB-u-hc-h12, with the
+Measured for German on 3 December with Node (ICU 78.3, CLDR 48) and
+Foundation on macOS 26. Pinned, and agreeing: en-US, en-GB, cs-CZ and
+de-DE, which are the supported set,
+and en, en-AU, en-DE, en-CZ, cs, de, de-CH, de-LI, en-US-u-hc-h23 and en-GB-u-hc-h12, with the
 tag each app derives from a language, a region and an hour cycle followed
 through to the text (`derived`). Safari matches every pinned case: all 1205
 cases in `fixtures/format.json`, run through the web's core in Safari, print
@@ -405,7 +416,8 @@ The tests then ask for what the row names:
 - a language core has no plural rule for needs one, in `pluralCategory`
   and its Swift twin with rows in `fixtures/copy.json` (§2), and one that
   writes numbers one way wherever it is read, its region in
-  `OWN_CONVENTION` (`src/core/format.ts`). Czech has both.
+  `OWN_CONVENTION` (`src/core/format.ts`), with any region that keeps its
+  own in `OWN_REGIONS`. Czech and German have both.
 
 **The first one is Czech** (`DECISIONS.md` 15), then German, then Japanese
 (161), the German with one sly nod to Loriot that 161 describes. A friend of the owner will review the Czech. Czech is a harder test of the machinery than German would have been,
