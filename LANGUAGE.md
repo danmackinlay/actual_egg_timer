@@ -455,6 +455,14 @@ phrases, not adjectives, and *na hniličku* ("slightly soft-set") is a Czech pla
 on the scale that English has no word for. The reviewer places them. Neither
 the machine drafting the Czech nor this file does.
 
+**German** is a machine draft that waits for its reviewer, as Czech does.
+It calls the cook *du*, as German cooking apps and recipe sites do, and
+quotes a button by name in „…“. `midSentence` lower-cases a word set
+mid-sentence, which German nouns would not survive, so its doneness words
+are adjectives (*weich*, *fest*, *hart*), and so is any the reviewer puts
+in their place. Its one nod to Loriot (`DECISIONS.md` 161) is the first
+sentence of `help.reliable.intro`.
+
 **Doneness words are not translated. They are matched.** *Na hniličku*,
 *mollet*, *jammy* and *soft* are culturally placed, not synonyms. Each language picks its
 own words for the five anchors, and the anchors stay at the same dose. The
