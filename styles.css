@@ -1195,9 +1195,9 @@ body[data-phase="PULL"] #readout { animation: flash 1s steps(2, end) infinite; }
 }
 #whiteAsk, #probeAsk { margin-top: 14px; }
 .pair { display: flex; gap: 8px; }
-/* Five yolk words side by side: each word is five letters at most (the
-   slider's tick budget), so they share a phone's width at a size a thumb
-   can hit, the gap and the padding giving way first. A column is never
+/* Five yolk words side by side: in English each is five letters at most
+   (the slider's ticks allow longer), so they share a phone's width at a
+   size a thumb can hit, the gap and the padding giving way first. A column is never
    narrower than its word, so with the text made larger the row breaks in
    two rather than cutting a word. */
 .pair--five {
