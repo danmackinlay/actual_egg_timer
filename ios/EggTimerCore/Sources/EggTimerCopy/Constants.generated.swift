@@ -16,6 +16,7 @@ public let periodLanguage: String = "en-x-1750"
 public let languages: [Language] = [
     Language(tag: "en", name: .`language.en`),
     Language(tag: "en-x-1750", name: .`language.en1750`),
+    Language(tag: "de", name: .`language.de`),
 ]
 
 // MARK: - src/core/format.ts

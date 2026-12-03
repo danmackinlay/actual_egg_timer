@@ -361,7 +361,7 @@ test('Help\'s sources are data both apps read: an https address and a citation e
 // --------------------------------------------------------------------------
 
 test('an overlay says only what its region says differently, against today\'s English', () => {
-  const regional = LOCALES.filter((l) => l !== 'en' && !l.includes('-x-'));
+  const regional = LOCALES.filter((l) => regionOf(l) !== null);
   assert.deepEqual([...regional].sort(), [...OVERLAYS].sort(), 'every regional catalogue is an overlay, and every overlay ships');
   for (const tag of OVERLAYS) {
     const json = JSONS.get(tag) as CatalogueJson;
