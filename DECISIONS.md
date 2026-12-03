@@ -1197,7 +1197,7 @@ Decided by the owner, 2 December 2026:
 
 Decided by the owner, 3 December 2026:
 
-NNN. **The doneness words take two rows when one would collide, and the
+164. **The doneness words take two rows when one would collide, and the
     tick budget is set from two rows** (the owner, on the five-letter tick
     budget that forced the Czech and German drafts into stand-ins: "seems
     important", and of the options, "Two rows when needed"). In both apps
