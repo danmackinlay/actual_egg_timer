@@ -472,6 +472,11 @@ body:not([data-start="sous"]) #certaintyMore { margin-top: calc(8px + var(--cert
   white-space: nowrap;
 }
 .slider__ticks span.blocked { text-decoration: line-through; opacity: 0.5; }
+/* Two rows when one would collide (src/ui/tickRows.ts): the second and
+   fourth word a line under the rest, each word then with the room between
+   every other level, and the slider a line taller to hold them. */
+.slider--two-rows { height: calc(72px + 0.9375rem); }
+.slider--two-rows .slider__ticks span:nth-child(even) { top: 1.25em; }
 
 .value { margin: 0; font-size: 0.875rem; color: var(--dim); }
 .value--note { margin-top: 2px; }
@@ -1190,9 +1195,9 @@ body[data-phase="PULL"] #readout { animation: flash 1s steps(2, end) infinite; }
 }
 #whiteAsk, #probeAsk { margin-top: 14px; }
 .pair { display: flex; gap: 8px; }
-/* Five yolk words side by side: each word is five letters at most (the
-   slider's tick budget), so they share a phone's width at a size a thumb
-   can hit, the gap and the padding giving way first. A column is never
+/* Five yolk words side by side: in English each is five letters at most
+   (the slider's ticks allow longer), so they share a phone's width at a
+   size a thumb can hit, the gap and the padding giving way first. A column is never
    narrower than its word, so with the text made larger the row breaks in
    two rather than cutting a word. */
 .pair--five {
