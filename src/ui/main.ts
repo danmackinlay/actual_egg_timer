@@ -24,6 +24,7 @@ import { isDevHost } from './now.ts';
 import { loadLanguage } from './store.ts';
 import { loadPopulation } from './population.ts';
 import { fillSources } from './sources.ts';
+import { fillThanks, labelThanks } from './thanks.ts';
 
 async function devTools(): Promise<void> {
   if (!isDevHost(location.hostname)) return;
@@ -38,6 +39,8 @@ async function devTools(): Promise<void> {
 
 await Promise.all([loadCopy(LINK_LANGUAGE ?? effectiveLanguage(loadLanguage(), SYSTEM_LANGUAGE)), loadPopulation(), devTools()]);
 fillSources(document);
+fillThanks(document);
 fillLanguages(document);
 applyCopy(document);
+labelThanks(document);
 await boot();

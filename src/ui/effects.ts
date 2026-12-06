@@ -15,6 +15,7 @@ import { applyLanguageToDom } from './controls.ts';
 import { SYSTEM_LANGUAGE, activeLocale, applyCopy, loadCopy } from './copy.ts';
 import { cancelSoon, soon } from './idle.ts';
 import { labelInfoButtons } from './info.ts';
+import { labelThanks } from './thanks.ts';
 import { renderVersion } from './render.ts';
 import { send } from './send.ts';
 import { labelTicks } from './slider.ts';
@@ -97,6 +98,7 @@ export function followLanguage(before: string, language: LanguageState): void {
  *  ones (`applyCopy`), and each one the code drew. */
 function relabel(language: LanguageState): void {
   applyCopy(document);
+  labelThanks(document);
   labelInfoButtons();
   labelSteppers();
   labelTicks();
