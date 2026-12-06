@@ -14,12 +14,12 @@ and the map of the documents are `CLAUDE.md`.
    chains than the recovery check's: publishing refuses a fit whose R-hat is
    1.01 or more (133). CI's `fit` job is off until then (`if: false` in
    `.github/workflows/verify.yml`): turn it back on with the first fit.
-2. **Czech (F5)**: a machine draft is on the branch `czech-draft`, with
-   `cs` in the language menu and in `CFBundleLocalizations`; it merges
-   once the owner's friend has read it on screen, on a hosted test deploy
-   of the branch (`LANGUAGE.md` §5). The reviewer's questions are
-   `.claude/reports/czech-review.md`. German, then Japanese, follow it
-   (`DECISIONS.md` 161).
+2. **German**: a machine draft is on the branch `german-draft` (draft PR 4),
+   reviewed like the Czech on its deploy preview, opened with `?lang=de`;
+   who reviews it is the owner's. The reviewer's questions are
+   `.claude/reports/german-review.md`. Japanese follows it, once the
+   length budgets measure width (`DECISIONS.md` 161). Czech still needs
+   its App Store description and screenshots (`ios/RELEASING.md`).
 3. **Fold iOS's `PhaseActions` into the readout.** It keeps a layout per
    phase, though its words are already the readout's; the rest of `Cook` is
    core's `CookState`, stepped.
@@ -137,7 +137,7 @@ first, with their own shape, composition and shell (34).
 7. **The address problem reports go to** (`DECISIONS.md` 162).
    `forgetmyeggs@` is for deleting shared eggs.
 
-Waiting on someone else: the Czech review, by the owner's friend.
+Waiting on someone else: a reviewer for the German.
 
 ## QA: what nobody has checked
 

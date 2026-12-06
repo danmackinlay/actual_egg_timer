@@ -373,6 +373,7 @@
     "controls.language.more": { "text": "English (1750) ist Englisch, wie Samuel Johnson es schrieb. Wer auf Englisch Imperial wählt, landet dort. Wähl English, um Imperial in heutigem Englisch zu behalten." },
     "language.en": { "text": "English" },
     "language.en1750": { "text": "English (1750)" },
+    "language.cs": { "text": "Čeština" },
     "language.de": { "text": "Deutsch" },
     "language.system": { "text": "System ({language})" },
     "controls.alarm": { "text": "Alarmton" },
