@@ -67,7 +67,9 @@ The design they belong to is `INFERENCE.md`.
     feature requests come as pull requests. No choice is made or unmade on
     the grounds that it will generate questions.
 15. **Czech is the first language after English**, reviewed by a friend of
-    the owner (`LANGUAGE.md` §5). It waits for the reviewer.
+    the owner (`LANGUAGE.md` §5): Vojtěch Kovařík read it on screen, "I
+    think it is correct", which the owner took as good enough (6 December
+    2026).
 16. **US carton size classes in region US**, at the midpoint of each USDA
     range: an EU Large had been overcooking an American Large by about 34 s
     (`LANGUAGE.md` §4).
