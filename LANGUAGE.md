@@ -104,6 +104,13 @@ missing or extra argument, does not compile.
   it links to, as `README.md` section 10 gives them. They are the same in
   every language, so they are data both apps read (the web bundles the
   file, iOS has it as a resource), not words to review or translate.
+- **The names in Help's Acknowledgements** (`help-acknowledgements.json`):
+  each person, paper's authors or piece of software, and where it links, for
+  the same reason. What each one gave is words a cook reads, so each entry
+  names its key (`help.thanks.*`), which `tools/copyNotes.ts` counts as both
+  apps'. A person who checked a translation names its language, which Help
+  gives by its own name from the picker, so the next reviewer is one line of
+  the file and no new key.
 
 **Regional overlays** (`DECISIONS.md` 55). English is one language with one
 catalogue, `copy/en.json`, and it is Australian. A region whose kitchen says
