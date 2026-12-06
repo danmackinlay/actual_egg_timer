@@ -936,6 +936,7 @@ p.appstore img { display: block; width: auto; height: 40px; }
 .thanks dt + dd { margin: 2px 0 0; }
 .thanks dd + dt { margin-top: 10px; }
 .thanks a { color: var(--fg); text-underline-offset: 2px; }
+#help .thanks + p.aside { margin-top: 14px; }
 /* The last line of Help: the way to the privacy page. */
 #help .privacylink { margin: 22px 0 0; padding-top: 6px; border-top: 1px solid var(--line); }
 /* The motto under Help's title, and the credit under the privacy link. */
