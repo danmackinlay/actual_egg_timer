@@ -234,7 +234,7 @@
     "help.thanks.williams": { "surface": "help", "note": "Under C. D. H. Williams' name: his one-term formula (README.md section 3) and his 63 °C soft yolk. He gave no hard-boiled temperature (README.md section 11.1), so none is credited to him." },
     "help.thanks.buay": { "surface": "help", "note": "Under Buay and others' names: a thermocouple in a real egg in boiling water, which README.md section 7 validates against." },
     "help.thanks.abbasnezhad": { "surface": "help", "note": "Under Abbasnezhad and others' names: the albumen's properties against temperature, and the yolk's radius (README.md sections 6 and 11.1)." },
-    "help.thanks.denys": { "surface": "help", "note": "Under Denys and others' names: the shell and the heat transfer at its surface (README.md sections 6 and 11.2)." },
+    "help.thanks.denys": { "surface": "help", "note": "Under Denys and others' names: their measurement of the heat transfer at the shell, which the app checks itself against but does not use: its H_EFF is about twice theirs (README.md sections 6 and 11.2)." },
     "help.thanks.vega": { "surface": "help", "note": "Under Vega and Mercadé-Prieto's names: the yolk's gelation kinetics (README.md sections 4 and 6)." },
     "help.thanks.weijers": { "surface": "help", "note": "Under Weijers and others' names: ovalbumin's denaturation kinetics (README.md section 6)." },
     "help.thanks.coimbra": { "surface": "help", "note": "Under Coimbra and others' names: the egg's heat capacity and conductivity (README.md section 6)." },
