@@ -1185,3 +1185,25 @@ Decided by the owner, 30 November 2026:
     language menu. The link opens a draft in the cook's own mail app,
     filled in with the app's version, its language and the platform, which
     the cook sees and can edit before sending; nothing new on the server.
+
+Decided by the owner, 2 December 2026:
+
+163. **The altitude reaches 6000 m** ("make sure that we go high enough to
+    reach any big name, famous high altitude places. Let's not be crazy
+    though. They're not going to be boiling eggs in space"): Everest Base
+    Camp (5364 m), the highest towns and the top of Kilimanjaro (5895 m),
+    not the climbers' camps above. Cooks had complained that 5000 m stopped
+    short of Everest Base Camp.
+
+Decided by the owner, 3 December 2026:
+
+164. **The doneness words take two rows when one would collide, and the
+    tick budget is set from two rows** (the owner, on the five-letter tick
+    budget that forced the Czech and German drafts into stand-ins: "seems
+    important", and of the options, "Two rows when needed"). In both apps
+    the words sit in one row while each clears its neighbour, measured as
+    drawn, and otherwise in two, Runny, Jammy and Hard over Soft and Fudgy,
+    as iOS already drew them at the accessibility sizes. The budget is what
+    fits in two rows on the narrowest phone at the largest text size short
+    of the accessibility sizes: 11 letters, which admits a Czech cook's
+    *na hniličku*.
