@@ -671,8 +671,12 @@ if (ref !== null && run('reference')) {
 
   console.log('\n   numerics (worst |s| over the six cooks): finer than the app\'s should move nothing; coarser shows the margin');
   NUMERICS.forEach((v, j) => {
-    const w = (end: number): string => Math.max(...ref.numerics[j][end].map(Math.abs)).toFixed(2);
-    console.log(`   ${pad(v.name, 25)} at ${lpad(v.ends[0], 5)}: ${lpad(w(0), 6)} s   at ${lpad(v.ends[1], 5)}: ${lpad(w(1), 6)} s`);
+    const w = (end: number): string => {
+      const xs = ref.numerics[j][end].map(Math.abs);
+      const m = Math.max(...xs);
+      return `${lpad(m.toFixed(2), 6)} s (cook ${xs.indexOf(m) + 1})`;
+    };
+    console.log(`   ${pad(v.name, 25)} at ${lpad(v.ends[0], 5)}: ${w(0)}   at ${lpad(v.ends[1], 5)}: ${w(1)}`);
   });
   console.log('   not in the cook at all: H_EFF and K_EGG (the Biot number only), EGG_VOLUME_COEFF and EGG_LENGTH_RATIO');
   console.log('   (the minor diameter only; a cook by mass never reads them), ALPHA_REL_SD (the prior\'s width).');
