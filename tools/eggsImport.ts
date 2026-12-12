@@ -16,10 +16,10 @@
  * read from `fit/trusted.local.txt` (gitignored) and from `EGGFIT_TRUSTED`,
  * and the two are pooled.
  *
- * What is trusted is a record from the owner's own results file under one of
- * those IDs, never a record in the live store because of its ID: an ID is
- * shown on screen, so anyone who learned one could post open records under
- * it, and only the file comes from the owner's own device.
+ * What is trusted is a record under one of those IDs, whether it came from
+ * the owner's own results file or was pulled from the live store: an ID is
+ * shown only on the app's settings screen, which the owner shows no stranger
+ * (DECISIONS.md 82).
  */
 
 import { existsSync, readFileSync } from 'node:fs';
@@ -33,8 +33,8 @@ export interface Line {
   /** Where a line came from when not from the live store: `export`, a
    *  results file read back by `import`. */
   source?: 'export';
-  /** From the owner's own results file, under an ID on the trusted list:
-   *  the fit gives the egg full weight whatever its tier. */
+  /** Under an ID on the trusted list: the fit gives the egg full weight
+   *  whatever its tier. */
   trusted?: true;
 }
 
@@ -73,14 +73,13 @@ function uidOf(record: unknown): string | null {
   return typeof uid === 'string' ? uid : null;
 }
 
-/** Mark every line from a results file whose record's ID is on the list; a
- *  line from the live store is never marked, whatever its ID. Returns how
- *  many. */
+/** Mark every line whose record's ID is on the list, from a results file or
+ *  the live store alike, and unmark the rest. Returns how many. */
 export function tagTrusted(lines: Line[], trusted: Set<string>): number {
   let n = 0;
   for (const l of lines) {
     const uid = uidOf(l.record);
-    if (l.source === 'export' && uid !== null && trusted.has(uid)) {
+    if (uid !== null && trusted.has(uid)) {
       l.trusted = true;
       n += 1;
     } else {

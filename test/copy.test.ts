@@ -20,7 +20,7 @@ import { readFileSync } from 'node:fs';
 
 import {
   type Catalogue, OVERLAYS, PLURAL_CATEGORIES, catalogueChain, midSentence, parseCatalogue, placeholders,
-  pluralCategory, regionOf, render, renderRef, templatesOf,
+  LANGUAGES, pluralCategory, regionOf, render, renderRef, systemLanguage, templatesOf,
 } from '../src/core/copy.ts';
 import { formatNumber, formattingLocale, languageOf } from '../src/core/format.ts';
 import { appsUsing, catalogueTags, english, readNotes, readSurfaces } from '../tools/copyNotes.ts';
@@ -45,6 +45,10 @@ const EN = parseCatalogue(EN_JSON);
 const NOTES = readNotes();
 /** Help's sources, which are data beside the words. */
 const SOURCES = (JSON.parse(readFileSync('help-sources.json', 'utf8')) as { sources: { url: string; text: string }[] }).sources;
+/** Help's acknowledgements: names, which are data, each with the key of
+ *  what it gave, or the language a person checked. */
+interface Thanks { name: string; url?: string; key?: string; language?: string }
+const THANKS = JSON.parse(readFileSync('help-acknowledgements.json', 'utf8')) as Record<'people' | 'science' | 'software', Thanks[]>;
 
 function catalogueFor(locale: string): Catalogue {
   return locale === 'en' ? EN : parseCatalogue(JSONS.get(locale), EN);
@@ -131,7 +135,7 @@ test('the pseudo\'s forms, spelled out: 0, 5, 21 and 22 are other; 1.5 is many',
 });
 
 test('a language with no rule gets other, the one form every message has', () => {
-  assert.equal(pluralCategory('de', 1), 'other');
+  assert.equal(pluralCategory('fr', 1), 'other');
   assert.equal(pluralCategory('en', NaN), 'other');
 });
 
@@ -356,18 +360,53 @@ test('Help\'s sources are data both apps read: an https address and a citation e
   assert.match(readFileSync('index.html', 'utf8'), /<ul class="sources" id="helpSources"><\/ul>/);
 });
 
+test('Help\'s acknowledgements are names both apps read, each with a real key or a language', () => {
+  // help-acknowledgements.json: the web bundles it (src/ui/thanks.ts), iOS
+  // has it as a bundle resource (ios/project.yml). A name is the same in
+  // every language; what it gave is a key, which tools/copyNotes.ts reads as
+  // both apps'.
+  const all = [...THANKS.people, ...THANKS.science, ...THANKS.software];
+  assert.ok(THANKS.people.length >= 1 && THANKS.science.length >= 1 && THANKS.software.length >= 1);
+  for (const e of all) {
+    assert.ok(e.name.trim().length > 0 && !/['"]/.test(e.name), e.name);
+    if (e.url !== undefined) assert.match(e.url, /^https:\/\/\S+$/, e.name);
+    assert.ok((e.key === undefined) !== (e.language === undefined), `${e.name}: a key or a language, not both`);
+    if (e.key !== undefined) assert.ok(EN.messages.has(e.key) && e.key.startsWith('help.thanks.'), `${e.name}: ${e.key}`);
+    if (e.language !== undefined) assert.ok(LANGUAGES.some((l) => l.tag === e.language), `${e.name}: ${e.language}`);
+  }
+  for (const e of THANKS.people) assert.ok(e.language !== undefined, `${e.name}: a person who helped names the language checked`);
+  assert.match(readFileSync('ios/project.yml', 'utf8'), /- path: \.\.\/help-acknowledgements\.json\n\s+buildPhase: resources/);
+  const html = readFileSync('index.html', 'utf8');
+  for (const id of ['thanksPeople', 'thanksScience', 'thanksSoftware']) assert.ok(html.includes(`<dl class="thanks" id="${id}"></dl>`), id);
+});
+
 // --------------------------------------------------------------------------
 // regional overlays
 // --------------------------------------------------------------------------
 
 test('an overlay says only what its region says differently, against today\'s English', () => {
-  const regional = LOCALES.filter((l) => l !== 'en' && !l.includes('-x-'));
+  const regional = LOCALES.filter((l) => regionOf(l) !== null);
   assert.deepEqual([...regional].sort(), [...OVERLAYS].sort(), 'every regional catalogue is an overlay, and every overlay ships');
   for (const tag of OVERLAYS) {
     const json = JSONS.get(tag) as CatalogueJson;
     assert.equal(json.locale, tag);
     assert.deepEqual(listed(overlayProblems(json, EN_JSON)), []);
   }
+});
+
+test('a cook who never chose reads the first of the device\'s languages the apps offer, never 1750, else English', () => {
+  // Czech, which no catalogue holds yet, stands for a second language.
+  const known = ['en', 'en-x-1750', 'cs'];
+  assert.equal(systemLanguage(['cs-CZ'], known), 'cs');
+  assert.equal(systemLanguage(['cs'], known), 'cs');
+  assert.equal(systemLanguage(['de-DE', 'cs-CZ'], known), 'cs', 'a language not offered is passed over');
+  assert.equal(systemLanguage(['de-DE', 'en-GB', 'cs-CZ'], known), 'en', 'the most wanted first');
+  assert.equal(systemLanguage(['en-AU'], known), 'en', 'regional English is English; its words are catalogueChain\'s');
+  assert.equal(systemLanguage(['en-US-x-1750', 'cs'], known), 'en', 'never the English of 1750');
+  assert.equal(systemLanguage([], known), 'en');
+  assert.equal(systemLanguage(['fr-FR'], known), 'en');
+  // The languages the apps offer, when no table is named.
+  assert.equal(systemLanguage(['fr-FR', 'en-US']), 'en');
 });
 
 test('the region of a tag, and the catalogues that render a language', () => {

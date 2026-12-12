@@ -13,10 +13,11 @@
 
 import {
   type Catalogue, type CopyArgs, type CopyArgsOf, type CopyKey, type CopyRef, DEFAULT_LANGUAGE, catalogueChain, parseCatalogue,
-  render, renderRef,
+  render, renderRef, systemLanguage,
 } from '../core/copy.ts';
 import { formatTimeOfDay, formattingLocale } from '../core/format.ts';
 import { request } from './idle.ts';
+import { LANGUAGE_TAGS, linkedLanguage } from './settings.ts';
 
 /** The language on screen, and the catalogues that render it. */
 let active: { language: string; catalogue: Catalogue } | null = null;
@@ -56,7 +57,7 @@ function catalogueFor(chain: readonly string[]): Promise<Catalogue> {
  * fetched falls back to English whole, rather than leave the page without
  * words.
  *
- * A fresh install speaks DEFAULT_LANGUAGE. The cook can pick another in
+ * A cook who never chose reads SYSTEM_LANGUAGE. The cook can pick another in
  * Settings, and the units switch can move an English cook into the English of
  * 1750 (`languageAfterFlip` in settings.ts, LANGUAGE.md section 6); `main.ts` loads the
  * one they last had, and the page calls this again to change it in place,
@@ -105,6 +106,25 @@ function browserRegion(): string | null {
 
 /** Fixed for the life of the page. */
 export const REGION = browserRegion();
+
+/** The browser's languages, most wanted first: `navigator.languages`, or
+ *  its one tag where it gives no list. */
+function browserLanguages(): readonly string[] {
+  if (typeof navigator === 'undefined') return [];
+  const list = navigator.languages;
+  if (Array.isArray(list) && list.length > 0) return list;
+  return typeof navigator.language === 'string' ? [navigator.language] : [];
+}
+
+/** The language a cook who never chose one reads, "System" in the picker:
+ *  the first of the browser's languages the app offers, or English
+ *  (`systemLanguage` in core). Fixed for the life of the page, as the
+ *  browser's languages are until it reloads it. */
+export const SYSTEM_LANGUAGE = systemLanguage(browserLanguages());
+
+/** The language the page's address asks for (`linkedLanguage`), or null.
+ *  The app takes it as the cook's pick, once, at boot (app.ts). */
+export const LINK_LANGUAGE = typeof location === 'undefined' ? null : linkedLanguage(location.search, LANGUAGE_TAGS);
 
 let forcedFormatLocale: string | null = null;
 

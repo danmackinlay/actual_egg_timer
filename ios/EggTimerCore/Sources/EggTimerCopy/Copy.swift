@@ -210,6 +210,9 @@ public func pluralCategory(locale: String, _ n: Double, fractionDigits: Int? = n
         if i == 1 { return .one }
         if i >= 2 && i <= 4 { return .few }
         return .other
+    case "de":
+        // one: i = 1 and v = 0
+        return i == 1 && whole ? .one : .other
     default:
         // A language with no rule yet: `other` is the one form every message has.
         return .other
@@ -273,6 +276,22 @@ public func catalogueChain(language: String, preferred: [String], region: String
 public func isPeriod(_ tag: String) -> Bool {
     let lower = tag.lowercased()
     return languageOf(lower) == "en" && (lower.hasSuffix("-" + periodSubtag) || lower.contains("-" + periodSubtag + "-"))
+}
+
+/// The language a cook who never chose one reads, "System" in the picker:
+/// the first of the device's languages, `preferred`, most wanted first,
+/// whose language one of `known` is, as that tag, or else English; never
+/// the English of 1750, which no device asks for. The web's
+/// `systemLanguage`.
+public func systemLanguage(preferred: [String], known: [String] = languages.map(\.tag)) -> String {
+    for tag in preferred {
+        let wanted = languageOf(tag)
+        if wanted.isEmpty { continue }
+        for offered in known where !isPeriod(offered) && languageOf(offered) == wanted {
+            return offered
+        }
+    }
+    return defaultLanguage
 }
 
 /// A language the app offers, a row of `languages`: the web's `Language`.

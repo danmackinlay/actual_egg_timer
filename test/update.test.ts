@@ -110,6 +110,9 @@ test('language: the words follow, from the language they were in; the units are 
   assert.deepEqual(after.settings.language, { chosen: 'en-x-1750' });
   assert.equal(after.settings.unitsChosen, m.settings.unitsChosen);
   assert.deepEqual(kinds(effects), ['save', 'language']);
+  const [system, again] = go(after, { kind: 'language', pick: null }, S);
+  assert.deepEqual(system.settings.language, { chosen: null }, '"System" is no choice');
+  assert.deepEqual(kinds(again), ['save', 'language']);
 });
 
 test('mute: the sound toggles, idle or mid-cook, and is saved', () => {

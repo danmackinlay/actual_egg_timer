@@ -128,11 +128,10 @@ test('the trusted list: a file and the environment, comments and separators', ()
   }
   const lines: Line[] = importResults(file(store(log()))).lines;
   lines.push({ tier: 'attested', seq: 0, record: { ...log()[0], uid: 'someone-else' } });
-  // Pulled from the live store under a trusted ID: anyone who learned the ID
-  // could have posted it, so only the owner's own file is trusted.
+  // Pulled from the live store under a trusted ID: trusted as the file is.
   lines.push({ tier: 'open', seq: 9, record: { ...log()[0], uid: UID } });
-  assert.equal(tagTrusted(lines, new Set([UID])), 4);
-  assert.deepEqual(lines.map((l) => l.trusted === true), [true, true, true, true, false, false]);
+  assert.equal(tagTrusted(lines, new Set([UID])), 5);
+  assert.deepEqual(lines.map((l) => l.trusted === true), [true, true, true, true, false, true]);
   assert.equal(tagTrusted(lines, new Set()), 0);
   assert.equal(lines.some((l) => l.trusted !== undefined), false, 'untagged when the list no longer has it');
 });

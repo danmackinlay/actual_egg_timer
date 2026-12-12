@@ -76,7 +76,11 @@ to bottom, in every phase:
   the peak yolk at its end (in sous-vide, the water), in the cook's units.
   The track is the yolk, shaded by how often each level gives the yolk it
   names, with the five doneness words at their levels and the bracket under
-  it (§8). Then the texture note. While a cook runs they are its plan's,
+  it (§8). The words take one row while each clears its neighbour by 6 px
+  (pt on iOS), the end words held on the slider; otherwise two, Runny,
+  Jammy and Hard over Soft and Fudgy, decided from the words as drawn, so
+  again with the width, the text size or the language. A word may be up to
+  11 letters (`test/data/surfaces.json`, `tick`). Then the texture note. While a cook runs they are its plan's,
   until the pull for the shading and the bracket.
 - **The egg in cross-section and the setup sentence** (§5), the egg on the
   left so it costs the column no height of its own (`DECISIONS.md` 52), the
@@ -132,7 +136,10 @@ out" keeps the pull and sends the correction to the record. Nothing past
 the question is shown or rung until it is answered.
 
 **Settings** holds what changes rarely (§2), each row with its (i); the
-consent for sharing is always on screen, never behind the (i). In sous-vide
+consent for sharing is always on screen, never behind the (i). The language
+is a menu: first *System (English)*, the phone's or the browser's language
+among those the app has, then each language in its own name, the English
+of 1750 under English (`LANGUAGE.md` §5). In sous-vide
 the settings that change nothing there (the altitude and the probe) are put
 away; while a cook runs, what I've learned and sharing are too.
 

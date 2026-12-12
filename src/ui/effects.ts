@@ -12,9 +12,10 @@ import type { Learner } from './calibration.ts';
 import type { Stores } from './cook.ts';
 import { type Model, cooksOf } from './model.ts';
 import { applyLanguageToDom } from './controls.ts';
-import { activeLocale, applyCopy, loadCopy } from './copy.ts';
+import { SYSTEM_LANGUAGE, activeLocale, applyCopy, loadCopy } from './copy.ts';
 import { cancelSoon, soon } from './idle.ts';
 import { labelInfoButtons } from './info.ts';
+import { labelThanks } from './thanks.ts';
 import { renderVersion } from './render.ts';
 import { send } from './send.ts';
 import { labelTicks } from './slider.ts';
@@ -82,26 +83,27 @@ export function dropPending(): void {
  * with the rest.
  */
 export function followLanguage(before: string, language: LanguageState): void {
-  const tag = effectiveLanguage(language);
+  const tag = effectiveLanguage(language, SYSTEM_LANGUAGE);
   if (tag === before && tag === activeLocale()) {
-    applyLanguageToDom();
+    applyLanguageToDom(language);
     return;
   }
   const asked = ++pending.languageAsked;
   void loadCopy(tag).then(() => {
-    if (asked === pending.languageAsked) relabel();
+    if (asked === pending.languageAsked) relabel(language);
   });
 }
 
 /** Every word on the page again, in the catalogue now active: the marked-up
  *  ones (`applyCopy`), and each one the code drew. */
-function relabel(): void {
+function relabel(language: LanguageState): void {
   applyCopy(document);
+  labelThanks(document);
   labelInfoButtons();
   labelSteppers();
   labelTicks();
   renderVersion();
-  applyLanguageToDom();
+  applyLanguageToDom(language);
   // The rest the page draws, drawn again with the page solved again.
   send({ kind: 'relabelled' });
 }

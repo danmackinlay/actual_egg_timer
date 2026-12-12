@@ -14,7 +14,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { SOUND_FILES, afinfoRead, bundleProblems, entries, refused } from '../../tools/iosBuild.ts';
+import { HELP_FILES, SOUND_FILES, afinfoRead, bundleProblems, entries, refused } from '../../tools/iosBuild.ts';
 
 /** A `.stringsdata` as the compiler writes it, for `source`, with `keys` at
  *  lines 1, 2, …. */
@@ -68,7 +68,7 @@ test('afinfo’s format is its code, linear PCM’s, named by its samples, read 
   assert.deepEqual(afinfoRead('Fail: AudioFileOpenURL failed'), { format: null, seconds: null });
 });
 
-test('the bundle has Help’s sources and every alarm’s file, each one the system’s alarm plays', () => {
+test('the bundle has Help’s sources and acknowledgements and every alarm’s file, each one the system’s alarm plays', () => {
   const app = mkdtempSync(join(tmpdir(), 'aet-iosbundle-'));
   try {
     const good = afinfoText('ima4 (0x00000000)', 28.8);
@@ -77,8 +77,8 @@ test('the bundle has Help’s sources and every alarm’s file, each one the sys
       const name = path.split('/').at(-1)!;
       return accounts.has(name) ? accounts.get(name)! : good;
     };
-    assert.equal(bundleProblems(app, read).length, 1 + SOUND_FILES.length, 'an empty bundle: every file missing');
-    writeFileSync(join(app, 'help-sources.json'), '{"sources":[]}');
+    assert.equal(bundleProblems(app, read).length, HELP_FILES.length + SOUND_FILES.length, 'an empty bundle: every file missing');
+    for (const name of HELP_FILES) writeFileSync(join(app, name), '{}');
     for (const name of SOUND_FILES) writeFileSync(join(app, name), 'caf');
     assert.deepEqual(bundleProblems(app, read), []);
     const [first, second, third] = SOUND_FILES as [string, string, string];

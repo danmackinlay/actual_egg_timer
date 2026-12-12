@@ -27,7 +27,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Actual Egg Timer">
 <meta property="og:title" content="Actual Egg Timer">
-<meta property="og:description" content="Time eggs, not minutes. Recipes say ‘N minutes after the water boils’. This works the time out from your egg, your water and how you cool it, and says how sure it is.">
+<meta property="og:description" content="Time eggs, not minutes. Precise yolk consistency with physics models and Bayesian inference and general over-engineering!">
 <meta property="og:url" content="https://actualeggtimer.netlify.app/">
 <meta property="og:image" content="https://actualeggtimer.netlify.app/assets/social.jpg">
 <meta property="og:image:width" content="1200">
@@ -507,17 +507,19 @@
         <p id="unitsPeriod" class="setting__sub" data-copy="controls.units.period"></p>
       </fieldset>
 
-      <!-- English, or the English of 1750. Changing it never changes
-           the units; switching the units to Imperial in modern English
-           changes it (`languageAfterFlip`, src/ui/settings.ts). -->
+      <!-- The browser's language, or one chosen: English, or the English
+           of 1750. Changing it never changes the units; switching the
+           units to Imperial in modern English changes it
+           (`languageAfterFlip`, src/ui/settings.ts). -->
       <fieldset class="setting" aria-labelledby="lblLanguage">
         <div class="setting__head">
           <span id="lblLanguage" data-copy="controls.language"></span>
           <button type="button" class="info" aria-expanded="false" aria-controls="moreLanguage" data-label="controls.language"></button>
         </div>
         <p id="moreLanguage" class="disclosed" hidden data-copy="controls.language.more"></p>
-        <!-- A choice per language core offers (`fillLanguages`, src/ui/controls.ts). -->
-        <div class="seg" id="languages"></div>
+        <!-- "System", then a choice per language core offers
+             (`fillLanguages`, src/ui/controls.ts). -->
+        <select id="language" aria-labelledby="lblLanguage"></select>
       </fieldset>
 
       <!-- The alarm's sound. Choosing one plays it. -->
@@ -640,6 +642,7 @@
       <a href="#help-odds" data-copy="help.odds.title"></a>
       <a href="#help-unsure" data-copy="help.unsure.title"></a>
       <a href="#help-sources" data-copy="help.sources.title"></a>
+      <a href="#help-thanks" data-copy="help.thanks.title"></a>
     </nav>
 
     <section id="help-how" aria-labelledby="helpHowTitle">
@@ -703,6 +706,19 @@
       <!-- Filled from help-sources.json (src/ui/sources.ts): as README.md
            section 10 and references.bib give them; nothing else. -->
       <ul class="sources" id="helpSources"></ul>
+    </section>
+
+    <section id="help-thanks" aria-labelledby="helpThanksTitle">
+      <h2 id="helpThanksTitle" data-copy="help.thanks.title"></h2>
+      <!-- Filled from help-acknowledgements.json (src/ui/thanks.ts): each
+           name, which is data, and what it gave, which is a key. -->
+      <h3 data-copy="help.thanks.people.title"></h3>
+      <dl class="thanks" id="thanksPeople"></dl>
+      <h3 data-copy="help.thanks.science.title"></h3>
+      <dl class="thanks" id="thanksScience"></dl>
+      <h3 data-copy="help.thanks.software.title"></h3>
+      <dl class="thanks" id="thanksSoftware"></dl>
+      <p class="aside" data-copy="help.thanks.sounds"></p>
     </section>
 
     <!-- The privacy page: a page of its own on this site, plain English and

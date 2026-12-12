@@ -217,6 +217,26 @@ public enum CopyKey: String, Sendable, CaseIterable {
     case `help.unsure.sousVide` = "help.unsure.sousVide"
     case `help.sources.title` = "help.sources.title"
     case `help.sources.intro` = "help.sources.intro"
+    case `help.thanks.title` = "help.thanks.title"
+    case `help.thanks.people.title` = "help.thanks.people.title"
+    case `help.thanks.checked` = "help.thanks.checked"
+    case `help.thanks.science.title` = "help.thanks.science.title"
+    case `help.thanks.williams` = "help.thanks.williams"
+    case `help.thanks.buay` = "help.thanks.buay"
+    case `help.thanks.abbasnezhad` = "help.thanks.abbasnezhad"
+    case `help.thanks.denys` = "help.thanks.denys"
+    case `help.thanks.vega` = "help.thanks.vega"
+    case `help.thanks.weijers` = "help.thanks.weijers"
+    case `help.thanks.coimbra` = "help.thanks.coimbra"
+    case `help.thanks.hoyt` = "help.thanks.hoyt"
+    case `help.thanks.stull` = "help.thanks.stull"
+    case `help.thanks.software.title` = "help.thanks.software.title"
+    case `help.thanks.blobs` = "help.thanks.blobs"
+    case `help.thanks.cborg` = "help.thanks.cborg"
+    case `help.thanks.fell` = "help.thanks.fell"
+    case `help.thanks.henSong` = "help.thanks.henSong"
+    case `help.thanks.henAlarm` = "help.thanks.henAlarm"
+    case `help.thanks.sounds` = "help.thanks.sounds"
     case `help.privacy` = "help.privacy"
     case `help.credit` = "help.credit"
     case `nav.back` = "nav.back"
@@ -352,6 +372,9 @@ public enum CopyKey: String, Sendable, CaseIterable {
     case `controls.language.more` = "controls.language.more"
     case `language.en` = "language.en"
     case `language.en1750` = "language.en1750"
+    case `language.cs` = "language.cs"
+    case `language.de` = "language.de"
+    case `language.system` = "language.system"
     case `controls.alarm` = "controls.alarm"
     case `controls.alarm.more` = "controls.alarm.more"
     case `controls.alarm.timer` = "controls.alarm.timer"
@@ -453,6 +476,7 @@ public enum CopyKey: String, Sendable, CaseIterable {
         .`controls.coolingWater.bowl.more`: ["room"],
         .`controls.panWater.more`: ["water"],
         .`help.unsure.sousVide`: ["floor"],
+        .`help.thanks.checked`: ["language"],
         .`more.about`: ["label"],
         .`controls.less`: ["label"],
         .`controls.more`: ["label"],
@@ -491,6 +515,7 @@ public enum CopyKey: String, Sendable, CaseIterable {
         .`duration.hoursMinutes`: ["hours", "minutes"],
         .`duration.days`: ["days"],
         .`duration.weeks`: ["weeks"],
+        .`language.system`: ["language"],
         .`activity.target`: ["doneness", "yolk"],
         .`activity.summary`: ["doneness", "mass", "yolk"],
         .`colophon.version`: ["version"],

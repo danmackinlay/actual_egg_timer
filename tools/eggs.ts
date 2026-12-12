@@ -13,8 +13,8 @@
  *       (fit/data/ is ignored), and is deleted with the id when they ask.
  *       `all.jsonl` and `emulated.json` beside it, built from the last pull,
  *       are deleted, so a result deleted since does not live on in them.
- *       Nothing pulled is trusted, whatever its ID: anyone who learned an
- *       ID could have posted under it (tools/eggsImport.ts).
+ *       A record under an ID on the owner's trusted list is marked
+ *       `trusted`, as `import` marks one (tools/eggsImport.ts).
  *   npm run eggs -- import <results.json> [<out.jsonl>] [--uid <id>]
  *       a results file ("Export my results") as records in
  *       the same shape, open and marked `source: 'export'`, under the file's
@@ -86,8 +86,10 @@ async function pull(out: string): Promise<void> {
     if (tier !== kept) demoted += 1;
     lines.push({ tier: tier, seq: Number(m[3]), record: JSON.parse(text) as unknown });
   }
+  const vouched = tagTrusted(lines, readTrusted());
   writeLines(out, lines);
-  console.log(`${lines.length} records -> ${out}` + (demoted > 0 ? ` (${demoted} filed as attested count as open)` : ''));
+  console.log(`${lines.length} records -> ${out}` + (demoted > 0 ? ` (${demoted} filed as attested count as open)` : '')
+    + (vouched > 0 ? `, ${vouched} under a trusted ID` : ''));
   // What was built from the last pull goes with it: it still holds every
   // result deleted on the server since, with its random ID, day and place
   // (privacy/index.html: once deleted, "they leave my computer too").

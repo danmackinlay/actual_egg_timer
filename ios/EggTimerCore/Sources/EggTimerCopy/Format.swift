@@ -141,20 +141,32 @@ public enum HourCycle: String, Sendable, CaseIterable {
 /// whose conventions those are: a Czech UI formats as `cs-CZ` in any region.
 /// A language not listed takes the device's region, as English does (`en-DE`
 /// writes "2,4"). The same list as the web's `OWN_CONVENTION`.
-let ownConvention: [String: String] = ["cs": "CZ"]
+let ownConvention: [String: String] = ["cs": "CZ", "de": "DE"]
+
+/// The regions where a language in `ownConvention` writes numbers its own way,
+/// and so keeps the region: a German UI in Switzerland writes "1'234.5". Not
+/// Austria: Foundation writes "1.234,5" for `de-AT` where `Intl` writes
+/// "1 234,5", so an Austrian formats as `de-DE`. The same list as the web's
+/// `OWN_REGIONS`.
+let ownRegions: [String: [String]] = ["de": ["CH", "LI"]]
 
 /// The locale numbers and times are formatted in: the language the app speaks,
 /// in the region the device is in unless the language has a convention of its
-/// own (`ownConvention`), with the device's own 12/24-hour setting where it
+/// own (`ownConvention`, and the regions it keeps, `ownRegions`), with the device's own 12/24-hour setting where it
 /// differs from the region's. The same function as the web's, so the two apps
 /// derive the same tag from the same facts.
 public func formattingLocale(uiLanguage: String, region: String?, hourCycle: HourCycle?) -> String {
     var tag = languageOf(uiLanguage)
     if tag.isEmpty || !isLanguage(tag) { tag = "en" }
+    let known = region.flatMap { isRegion($0) ? $0.uppercased() : nil }
     if let home = ownConvention[tag] {
-        tag += "-" + home
-    } else if let region, isRegion(region) {
-        tag += "-" + region.uppercased()
+        if let known, ownRegions[tag]?.contains(known) == true {
+            tag += "-" + known
+        } else {
+            tag += "-" + home
+        }
+    } else if let known {
+        tag += "-" + known
     }
     if let hourCycle { tag += "-u-hc-" + hourCycle.rawValue }
     return tag

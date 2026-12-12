@@ -226,6 +226,7 @@ struct ContentView: View {
         case "settings": path = [.settings]
         case "help": path = [.help(nil)]
         case "help-reliable": path = [.help(.reliable)]
+        case "help-thanks": path = [.help(.thanks)]
         case "certainty-open": certaintyOpen = true
         case "heating":
             guard cook.phase == .idle else { return }

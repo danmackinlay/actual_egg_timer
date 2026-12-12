@@ -67,7 +67,9 @@ The design they belong to is `INFERENCE.md`.
     feature requests come as pull requests. No choice is made or unmade on
     the grounds that it will generate questions.
 15. **Czech is the first language after English**, reviewed by a friend of
-    the owner (`LANGUAGE.md` §5). It waits for the reviewer.
+    the owner (`LANGUAGE.md` §5): Vojtěch Kovařík read it on screen, "I
+    think it is correct", which the owner took as good enough (6 December
+    2026).
 16. **US carton size classes in region US**, at the midpoint of each USDA
     range: an EU Large had been overcooking an American Large by about 34 s
     (`LANGUAGE.md` §4).
@@ -388,10 +390,13 @@ Decided by the owner, 5 October 2026, on the 0.4 line:
     `npm run eggs -- pull` and `import` mark the lines, and the fit reads
     the list again. The published population counts trusted eggs and names
     no one.
-    Amended 6 October 2026: an ID on the list
-    is not enough, since anyone who learns it could post at full weight
-    under it. A result counts in full only if it is in a results file the
-    owner exported and imported, or is the pulled twin of one that is.
+    An egg under a listed ID counts in full whether it was pulled from the
+    live store or imported from a results file (12 December 2026), so the
+    owner's devices count without an export and import before each fit;
+    a device's eggs that were never shared still come in by import. That
+    someone who learned an ID could post under it was weighed and set
+    aside: "Right but this is extremely unlikely I think. I don't show
+    strangers my app settings page".
 83. **An odds-shaded slider in both apps; only what the pan cannot deliver
     refuses, and low odds warn.** Reachability ("softest possible") comes
     from the odds, not the mean solve, and the shading is relative to the
@@ -1164,3 +1169,46 @@ Decided by the owner, 21 November 2026:
     stable runner. With 26.1 the floor there is no fallback: the
     time-sensitive notifications, their entitlement and what keeps them go,
     with any code kept for an older iOS.
+
+Decided by the owner, 30 November 2026:
+
+161. **After Czech, German, then Japanese** ("Note German, then Japanese as
+    our order"). German for its cooks, who would care most: a soft egg
+    boiled "by feel" is a national joke (Loriot's *Das Frühstücksei*), and
+    its compounds test the small surfaces' length budgets. Japanese for the
+    yolk (onsen tamago, hanjuku, the ramen egg on ice), once the length
+    budgets measure width rather than characters: a Japanese character is
+    about twice a Latin letter's width. The German slyly references Loriot
+    (the owner: "add an intent to slyly reference Loriot in the DE
+    translation"): one nod, in a place where the words are already about
+    timing by feel, such as Help's getting reliable eggs (`help.reliable.*`)
+    with "nach Gefühl" against the clock. It reads as plain advice to a cook
+    who has never seen the sketch, names neither it nor Loriot, and quotes
+    no more than a phrase. The German reviewer says whether it lands.
+162. **A cook reports a problem by email**, from a link at the end of Help
+    and, while a language other than English is chosen, one under the
+    language menu. The link opens a draft in the cook's own mail app,
+    filled in with the app's version, its language and the platform, which
+    the cook sees and can edit before sending; nothing new on the server.
+
+Decided by the owner, 2 December 2026:
+
+163. **The altitude reaches 6000 m** ("make sure that we go high enough to
+    reach any big name, famous high altitude places. Let's not be crazy
+    though. They're not going to be boiling eggs in space"): Everest Base
+    Camp (5364 m), the highest towns and the top of Kilimanjaro (5895 m),
+    not the climbers' camps above. Cooks had complained that 5000 m stopped
+    short of Everest Base Camp.
+
+Decided by the owner, 3 December 2026:
+
+164. **The doneness words take two rows when one would collide, and the
+    tick budget is set from two rows** (the owner, on the five-letter tick
+    budget that forced the Czech and German drafts into stand-ins: "seems
+    important", and of the options, "Two rows when needed"). In both apps
+    the words sit in one row while each clears its neighbour, measured as
+    drawn, and otherwise in two, Runny, Jammy and Hard over Soft and Fudgy,
+    as iOS already drew them at the accessibility sizes. The budget is what
+    fits in two rows on the narrowest phone at the largest text size short
+    of the accessibility sizes: 11 letters, which admits a Czech cook's
+    *na hniličku*.
