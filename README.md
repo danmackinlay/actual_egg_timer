@@ -1002,8 +1002,9 @@ Building it, the checks, reviewing the words and the end-to-end runs: `DEVELOPIN
 
 Every source below has now been read at first hand except where marked. `references.bib`
 carries the full BibTeX, including the items that turned out to matter but were never
-cited in the first draft. The access notes are there because the first build of this
-model recorded these as unreachable; they are not.
+cited in the first draft. The ChefSteps, López-Alt and Omnicalculator pages are ordinary
+web pages, so they are linked here and have no entry there. The access notes are there
+because the first build of this model recorded these as unreachable; they are not.
 
 **Heat transfer in eggs**
 
@@ -1105,7 +1106,8 @@ model recorded these as unreachable; they are not.
 
 - Douglas Baldwin, "A Practical Guide to Sous Vide Cooking".
   <https://douglasbaldwin.com/sous-vide.html>
-- ChefSteps Egg Calculator. <https://www.chefsteps.com/activities/the-egg-calculator>
+- ChefSteps Egg Calculator, an empirical time-temperature mapping from a kitchen
+  rather than a model. <https://www.chefsteps.com/activities/the-egg-calculator>
 - J. Kenji López-Alt, Serious Eats Food Lab, on boiled eggs and peelability.
   <https://www.splendidtable.org/story/2022/11/22/j-kenji-lopezalts-perfect-hard-boiled-eggs>
 - Martin Lersch, Khymos, "Towards the perfect soft boiled egg".
