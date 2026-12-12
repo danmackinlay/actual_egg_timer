@@ -1321,6 +1321,56 @@ they are named so that nobody re-ingests them while extending this work.
 
 ---
 
+## Acknowledgements
+
+The apps thank the same people in Help, from `help-acknowledgements.json`.
+
+**People who helped.** Vojtěch Kovařík read the Czech translation on the
+screen and checked it.
+
+**The science.** The model is built on other people's work; §10 has the
+citations, and this is the thanks.
+
+- C.D.H. Williams, for the one-term formula the model started from (§3) and
+  the 63 °C soft yolk at the yolk's boundary. The hard-boiled targets
+  credited to him elsewhere are not his (§11.1).
+- D. Buay, S.K. Foong, D. Kiang, L. Kuppan and V.H. Liew, for the
+  thermocouple trace of a real egg in boiling water that the model is
+  validated against (§7), and their whole-egg diffusivity.
+- B. Abbasnezhad, N. Hamdami, J.-Y. Monteau and H. Vatankhah, for the
+  albumen's properties against temperature, which settled the diffusivity
+  (§11.1), and the yolk's radius.
+- S. Denys, J.G. Pieters and K. Dewettinck, for the shell and the heat
+  transfer at its surface, which bound the Biot number (§11.2).
+- C. Vega and R. Mercadé-Prieto, for the yolk's gelation kinetics:
+  `Z_YOLK` and the absolute anchor of the dose scale (§4).
+- M. Weijers, P.A. Barneveld, M.A. Cohen Stuart and R.W. Visschers, for
+  ovalbumin's denaturation kinetics: `Z_WHITE`.
+- J.S.R. Coimbra and colleagues, for the egg's heat capacity and
+  conductivity: `C_EGG`, `K_EGG`.
+- D.F. Hoyt, for an egg's volume from its length and breadth:
+  `EGG_VOLUME_COEFF`.
+- D.R. Stull, for the Antoine coefficients that give water's boiling point
+  at altitude (`src/core/thermo.ts`).
+
+**Software, typeface and sounds.** Neither app has a runtime dependency of
+its own; the server has two.
+
+- [Netlify Blobs](https://github.com/netlify/primitives) (`@netlify/blobs`,
+  Netlify, MIT), the store the server keeps shared results in.
+- [cborg](https://github.com/rvagg/cborg) (Rod Vagg, Apache-2.0), which
+  reads the CBOR in an iPhone's App Attest proof (`server/appAttest.ts`).
+- [IM FELL English](https://fonts.google.com/specimen/IM+Fell+English),
+  Igino Marini's digitisation of the Fell Types, the face of the English of
+  1750, under the SIL Open Font License 1.1, which ships beside the font in
+  both apps (`assets/fonts/OFL.txt`, `ios/App/Fonts/OFL.txt`).
+- The hen's two alarm sounds are recordings from Freesound, both CC0: the
+  egg song by [Jofae](https://freesound.org/s/353252/) and the alarm call by
+  [Rudmer Rotteveel](https://freesound.org/s/316920/). The wind-up timer and
+  the cuckoo clock are synthesised (`src/ui/alarmSounds.ts`).
+
+---
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

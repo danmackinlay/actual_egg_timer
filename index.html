@@ -642,6 +642,7 @@
       <a href="#help-odds" data-copy="help.odds.title"></a>
       <a href="#help-unsure" data-copy="help.unsure.title"></a>
       <a href="#help-sources" data-copy="help.sources.title"></a>
+      <a href="#help-thanks" data-copy="help.thanks.title"></a>
     </nav>
 
     <section id="help-how" aria-labelledby="helpHowTitle">
@@ -705,6 +706,19 @@
       <!-- Filled from help-sources.json (src/ui/sources.ts): as README.md
            section 10 and references.bib give them; nothing else. -->
       <ul class="sources" id="helpSources"></ul>
+    </section>
+
+    <section id="help-thanks" aria-labelledby="helpThanksTitle">
+      <h2 id="helpThanksTitle" data-copy="help.thanks.title"></h2>
+      <!-- Filled from help-acknowledgements.json (src/ui/thanks.ts): each
+           name, which is data, and what it gave, which is a key. -->
+      <h3 data-copy="help.thanks.people.title"></h3>
+      <dl class="thanks" id="thanksPeople"></dl>
+      <h3 data-copy="help.thanks.science.title"></h3>
+      <dl class="thanks" id="thanksScience"></dl>
+      <h3 data-copy="help.thanks.software.title"></h3>
+      <dl class="thanks" id="thanksSoftware"></dl>
+      <p class="aside" data-copy="help.thanks.sounds"></p>
     </section>
 
     <!-- The privacy page: a page of its own on this site, plain English and

@@ -79,13 +79,16 @@ const GENERATED = new Set(['src/core/copyKeys.ts', 'ios/EggTimerCore/Sources/Egg
 export function sources(): Record<App, string[]> {
   const own = (files: string[]): string[] => files.filter((f) => !GENERATED.has(f));
   return {
-    web: own([...sourceFiles('src/ui', '.ts'), ...sourceFiles('src/core', '.ts'), 'index.html']),
+    // Help's acknowledgements name their keys in a file both apps ship
+    // (help-acknowledgements.json), beside the names, which are not words.
+    web: own([...sourceFiles('src/ui', '.ts'), ...sourceFiles('src/core', '.ts'), 'index.html', 'help-acknowledgements.json']),
     ios: own([
       ...sourceFiles('ios/App', '.swift'), ...sourceFiles('ios/Widget', '.swift'),
       ...sourceFiles('ios/EggTimerCore/Sources', '.swift'),
       // The alarms' question, which the system draws from the app's
       // Info.plist (`alarm.permission`, written there by swift:constants).
       'ios/project.yml',
+      'help-acknowledgements.json',
     ]),
   };
 }

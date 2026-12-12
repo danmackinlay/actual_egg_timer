@@ -15,7 +15,7 @@
 // (`#if DEBUG`) may say what they like.
 //
 // Then what the app finds in its own bundle, in the Release build's .app:
-// Help's sources (help-sources.json) there and not empty, and each file an
+// Help's sources and acknowledgements (HELP_FILES) there and not empty, and each file an
 // alarm can name there, in a format the system's alarm plays and under 30 s, as
 // `afinfo` reads it (`bundleProblems`).
 //
@@ -92,14 +92,18 @@ export function afinfoRead(text: string): { format: string | null; seconds: numb
   return { format, seconds: seconds === undefined ? null : Number(seconds) };
 }
 
+/// The data Help reads from the bundle (HelpView.swift), each the same file
+/// the web bundles.
+export const HELP_FILES = ['help-sources.json', 'help-acknowledgements.json'];
+
 /// What is wrong with the app's own files in the .app at `app`, a line
 /// each; none if nothing. `afinfo` gives a file's account by `afinfo`, null
 /// for one it cannot read.
 export function bundleProblems(app: string, afinfo: (path: string) => string | null): string[] {
   const out: string[] = [];
-  const sources = join(app, 'help-sources.json');
-  if (!existsSync(sources) || statSync(sources).size === 0) {
-    out.push('help-sources.json is not in the bundle, or is empty (ios/project.yml)');
+  for (const name of HELP_FILES) {
+    const path = join(app, name);
+    if (!existsSync(path) || statSync(path).size === 0) out.push(`${name} is not in the bundle, or is empty (ios/project.yml)`);
   }
   for (const name of SOUND_FILES) {
     const path = join(app, name);
@@ -152,5 +156,5 @@ if (process.argv[1]?.endsWith('iosBuild.ts')) {
     console.log(`ios:build: in ${RELEASE_APP}:\n${problems.join('\n')}`);
     process.exit(1);
   }
-  console.log(`ios:build: help-sources.json and ${SOUND_FILES.length} alarm sounds in the bundle, each one the system's alarm plays`);
+  console.log(`ios:build: ${HELP_FILES.join(', ')} and ${SOUND_FILES.length} alarm sounds in the bundle, each one the system's alarm plays`);
 }

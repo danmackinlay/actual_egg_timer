@@ -1,0 +1,24 @@
+{
+  "about": "Help's Acknowledgements, in three parts. The names, and where a name links, are data, not words: the same in every language, so in no catalogue, like help-sources.json. What each one gave is words a cook reads, so each entry names its key in copy/en.json. A person who checked a translation names the language's tag, and Help says which by the language's own name from the picker. The science thanks; it does not repeat Help's sources, and credits no one with what README.md sections 10 and 11 say is not theirs. README.md's Acknowledgements says the same in the README's register. The web bundles this file (src/ui/thanks.ts) and iOS has it as a bundle resource (ios/project.yml, HelpView.swift); tools/copyNotes.ts reads its keys as both apps'.",
+  "people": [
+    { "name": "Vojtěch Kovařík", "language": "cs" }
+  ],
+  "science": [
+    { "name": "C. D. H. Williams", "key": "help.thanks.williams" },
+    { "name": "D. Buay, S. K. Foong, D. Kiang, L. Kuppan, V. H. Liew", "key": "help.thanks.buay" },
+    { "name": "B. Abbasnezhad, N. Hamdami, J.-Y. Monteau, H. Vatankhah", "key": "help.thanks.abbasnezhad" },
+    { "name": "S. Denys, J. G. Pieters, K. Dewettinck", "key": "help.thanks.denys" },
+    { "name": "C. Vega, R. Mercadé-Prieto", "key": "help.thanks.vega" },
+    { "name": "M. Weijers, P. A. Barneveld, M. A. Cohen Stuart, R. W. Visschers", "key": "help.thanks.weijers" },
+    { "name": "J. S. R. Coimbra, A. L. Gabas, L. A. Minim, E. E. Garcia Rojas, V. R. N. Telis, J. Telis-Romero", "key": "help.thanks.coimbra" },
+    { "name": "D. F. Hoyt", "key": "help.thanks.hoyt" },
+    { "name": "D. R. Stull", "key": "help.thanks.stull" }
+  ],
+  "software": [
+    { "name": "Netlify Blobs, Netlify", "url": "https://github.com/netlify/primitives", "key": "help.thanks.blobs" },
+    { "name": "cborg, Rod Vagg", "url": "https://github.com/rvagg/cborg", "key": "help.thanks.cborg" },
+    { "name": "IM FELL English, Igino Marini", "url": "https://fonts.google.com/specimen/IM+Fell+English", "key": "help.thanks.fell" },
+    { "name": "Jofae", "url": "https://freesound.org/s/353252/", "key": "help.thanks.henSong" },
+    { "name": "Rudmer Rotteveel", "url": "https://freesound.org/s/316920/", "key": "help.thanks.henAlarm" }
+  ]
+}

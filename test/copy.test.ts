@@ -20,7 +20,7 @@ import { readFileSync } from 'node:fs';
 
 import {
   type Catalogue, OVERLAYS, PLURAL_CATEGORIES, catalogueChain, midSentence, parseCatalogue, placeholders,
-  pluralCategory, regionOf, render, renderRef, systemLanguage, templatesOf,
+  LANGUAGES, pluralCategory, regionOf, render, renderRef, systemLanguage, templatesOf,
 } from '../src/core/copy.ts';
 import { formatNumber, formattingLocale, languageOf } from '../src/core/format.ts';
 import { appsUsing, catalogueTags, english, readNotes, readSurfaces } from '../tools/copyNotes.ts';
@@ -45,6 +45,10 @@ const EN = parseCatalogue(EN_JSON);
 const NOTES = readNotes();
 /** Help's sources, which are data beside the words. */
 const SOURCES = (JSON.parse(readFileSync('help-sources.json', 'utf8')) as { sources: { url: string; text: string }[] }).sources;
+/** Help's acknowledgements: names, which are data, each with the key of
+ *  what it gave, or the language a person checked. */
+interface Thanks { name: string; url?: string; key?: string; language?: string }
+const THANKS = JSON.parse(readFileSync('help-acknowledgements.json', 'utf8')) as Record<'people' | 'science' | 'software', Thanks[]>;
 
 function catalogueFor(locale: string): Catalogue {
   return locale === 'en' ? EN : parseCatalogue(JSONS.get(locale), EN);
@@ -354,6 +358,26 @@ test('Help\'s sources are data both apps read: an https address and a citation e
   assert.ok(!Object.keys(EN_JSON.messages).some((k) => k.startsWith('help.source.')), 'no source is a key');
   assert.match(readFileSync('ios/project.yml', 'utf8'), /- path: \.\.\/help-sources\.json\n\s+buildPhase: resources/);
   assert.match(readFileSync('index.html', 'utf8'), /<ul class="sources" id="helpSources"><\/ul>/);
+});
+
+test('Help\'s acknowledgements are names both apps read, each with a real key or a language', () => {
+  // help-acknowledgements.json: the web bundles it (src/ui/thanks.ts), iOS
+  // has it as a bundle resource (ios/project.yml). A name is the same in
+  // every language; what it gave is a key, which tools/copyNotes.ts reads as
+  // both apps'.
+  const all = [...THANKS.people, ...THANKS.science, ...THANKS.software];
+  assert.ok(THANKS.people.length >= 1 && THANKS.science.length >= 1 && THANKS.software.length >= 1);
+  for (const e of all) {
+    assert.ok(e.name.trim().length > 0 && !/['"]/.test(e.name), e.name);
+    if (e.url !== undefined) assert.match(e.url, /^https:\/\/\S+$/, e.name);
+    assert.ok((e.key === undefined) !== (e.language === undefined), `${e.name}: a key or a language, not both`);
+    if (e.key !== undefined) assert.ok(EN.messages.has(e.key) && e.key.startsWith('help.thanks.'), `${e.name}: ${e.key}`);
+    if (e.language !== undefined) assert.ok(LANGUAGES.some((l) => l.tag === e.language), `${e.name}: ${e.language}`);
+  }
+  for (const e of THANKS.people) assert.ok(e.language !== undefined, `${e.name}: a person who helped names the language checked`);
+  assert.match(readFileSync('ios/project.yml', 'utf8'), /- path: \.\.\/help-acknowledgements\.json\n\s+buildPhase: resources/);
+  const html = readFileSync('index.html', 'utf8');
+  for (const id of ['thanksPeople', 'thanksScience', 'thanksSoftware']) assert.ok(html.includes(`<dl class="thanks" id="${id}"></dl>`), id);
 });
 
 // --------------------------------------------------------------------------
