@@ -421,7 +421,11 @@ function numerics(name: string, key: keyof Consts, lo: number, hi: number): Vari
 }
 
 const CONSTANTS: Variable[] = [
-  constant('ALPHA_DEFAULT', 'alpha', 1.5e-7, 1.8e-7, 'section 6: Buay 1.5-1.8e-7', (x) => x.toExponential(2)),
+  {
+    // Relative, so that at a learned alpha it moves by the same factor.
+    name: 'ALPHA_DEFAULT', kind: 'constant', source: 'section 6: Buay 1.5-1.8e-7, as a factor', ends: ['x0.882', 'x1.059'],
+    change: [(ch, k) => ({ ch, k: { ...k, alpha: k.alpha * 1.5 / 1.7 } }), (ch, k) => ({ ch, k: { ...k, alpha: k.alpha * 1.8 / 1.7 } })],
+  },
   constant('YOLK_RADIUS_FRAC', 'yolkFrac', Math.cbrt(0.28), Math.cbrt(0.38), 'judgement: yolk 28-38% of volume', (x) => x.toFixed(3)),
   constant('Z_YOLK', 'zYolk', 4.54, 4.80, 'section 6: Vega CI'),
   constant('Z_WHITE', 'zWhite', 4.87, 5.55, 'section 6: Weijers 490-430 kJ/mol'),
@@ -519,8 +523,12 @@ const sd = (xs: number[]): number => {
 };
 
 function moved(v: Variable, end: number, ch: Choices, k: Consts): number {
+  return movedSolve(v, end, ch, k).t;
+}
+
+function movedSolve(v: Variable, end: number, ch: Choices, k: Consts): Solved {
   const c = v.change[end](ch, k);
-  return solve(c.ch, c.k).t;
+  return solve(c.ch, c.k);
 }
 
 /* ============================================================ the check */
@@ -550,6 +558,8 @@ interface RefResult {
   thr: Threshold[];
   /** [variable][end][cook]: the moved time minus the base, s. */
   delta: number[][][];
+  /** [variable][end][cook]: whether the moved model still reaches the target. */
+  reached: boolean[][][];
   /** [variable][end]: ln(alpha'/alpha) fitted on all six, and on cook 2. */
   fitAll: number[][];
   fitOwner: number[][];
@@ -594,14 +604,16 @@ function reference(): RefResult {
   const thr = COOKS.map((r, i) => thresholdOf(r.ch, K0, base[i].t));
   const curves = COOKS.map((r) => curveOf(r.ch));
   const uMax = U_LO + (U_N - 1) * U_STEP;
-  const delta: number[][][] = []; const fitAll: number[][] = []; const fitOwner: number[][] = [];
+  const delta: number[][][] = []; const reached: boolean[][][] = []; const fitAll: number[][] = []; const fitOwner: number[][] = [];
   const leftAll: number[][][] = []; const leftOwner: number[][][] = [];
   for (const v of VARIABLES) {
-    const dv: number[][] = []; const fa: number[] = []; const fo: number[] = [];
+    const dv: number[][] = []; const rv: boolean[][] = []; const fa: number[] = []; const fo: number[] = [];
     const la: number[][] = []; const lo: number[][] = [];
     for (let end = 0; end < 2; end++) {
-      const t = COOKS.map((r) => moved(v, end, r.ch, K0));
+      const sols = COOKS.map((r) => movedSolve(v, end, r.ch, K0));
+      const t = sols.map((x) => x.t);
       dv.push(t.map((x, i) => x - base[i].t));
+      rv.push(sols.map((x) => x.reachable));
       const lt = t.map(Math.log);
       const u = goldenMin((uu) => curves.reduce((acc, cv, i) => acc + (interp(cv, uu) - lt[i]) ** 2, 0), U_LO + U_STEP, uMax - U_STEP);
       fa.push(u);
@@ -610,10 +622,10 @@ function reference(): RefResult {
       fo.push(uo);
       lo.push(t.map((x, i) => x - Math.exp(interp(curves[i], uo))));
     }
-    delta.push(dv); fitAll.push(fa); fitOwner.push(fo); leftAll.push(la); leftOwner.push(lo);
+    delta.push(dv); reached.push(rv); fitAll.push(fa); fitOwner.push(fo); leftAll.push(la); leftOwner.push(lo);
   }
   const numericsDelta = NUMERICS.map((v) => [0, 1].map((end) => COOKS.map((r, i) => moved(v, end, r.ch, K0) - base[i].t)));
-  return { base, thr, delta, fitAll, fitOwner, leftAll, leftOwner, numerics: numericsDelta };
+  return { base, thr, delta, reached, fitAll, fitOwner, leftAll, leftOwner, numerics: numericsDelta };
 }
 
 /** Worst |x| / threshold over cooks and ends. */
@@ -628,7 +640,7 @@ function verdictOf(before: number, after: number): string {
   return after >= 1 ? 'keep' : 'absorbed';
 }
 
-const needRef = run('reference') || run('eggs');
+const needRef = run('reference') || run('grid') || run('eggs');
 const ref = needRef ? reference() : null;
 
 if (ref !== null && run('reference')) {
@@ -643,23 +655,24 @@ if (ref !== null && run('reference')) {
   console.log('\n== 1. what each variable moves, one cook at a time: seconds of recommended time at each end of its range');
   COOKS.forEach((r, i) => {
     console.log(`\n${r.name}`);
-    console.log(`   base ${ref.base[i].t.toFixed(1)} s, threshold ${gaps[i].toFixed(1)} s`);
+    console.log(`   base ${ref.base[i].t.toFixed(1)} s, threshold ${gaps[i].toFixed(1)} s; * the moved model no longer reaches the target`);
     const order = VARIABLES.map((_, j) => j).sort((a, b) => Math.max(Math.abs(ref.delta[b][0][i]), Math.abs(ref.delta[b][1][i]))
       - Math.max(Math.abs(ref.delta[a][0][i]), Math.abs(ref.delta[a][1][i])));
     for (const j of order) {
       const v = VARIABLES[j];
       const lo = ref.delta[j][0][i]; const hi = ref.delta[j][1][i];
       if (Math.abs(lo) < 0.05 && Math.abs(hi) < 0.05) continue;
-      console.log(`   ${pad(v.name, 25)} ${lpad(v.ends[0], 9)} ${lpad(f1(lo), 7)}   ${lpad(v.ends[1], 9)} ${lpad(f1(hi), 7)}   ${v.source}`);
+      const mark = (end: number): string => (ref.reached[j][end][i] ? ' ' : '*');
+      console.log(`   ${pad(v.name, 25)} ${lpad(v.ends[0], 9)} ${lpad(f1(lo), 7)}${mark(0)}  ${lpad(v.ends[1], 9)} ${lpad(f1(hi), 7)}${mark(1)}  ${v.source}`);
     }
     const zero = order.filter((j) => Math.abs(ref.delta[j][0][i]) < 0.05 && Math.abs(ref.delta[j][1][i]) < 0.05).map((j) => VARIABLES[j].name);
     if (zero.length > 0) console.log(`   under 0.05 s either way: ${zero.join(', ')}`);
   });
 
-  console.log('\n   numerics, which should move nothing (worst |s| over the six cooks):');
+  console.log('\n   numerics (worst |s| over the six cooks): finer than the app\'s should move nothing; coarser shows the margin');
   NUMERICS.forEach((v, j) => {
-    const w = Math.max(...ref.numerics[j].flat().map(Math.abs));
-    console.log(`   ${pad(v.name, 25)} ${v.ends[0]} and ${v.ends[1]}: ${w.toFixed(2)} s`);
+    const w = (end: number): string => Math.max(...ref.numerics[j][end].map(Math.abs)).toFixed(2);
+    console.log(`   ${pad(v.name, 25)} at ${lpad(v.ends[0], 5)}: ${lpad(w(0), 6)} s   at ${lpad(v.ends[1], 5)}: ${lpad(w(1), 6)} s`);
   });
   console.log('   not in the cook at all: H_EFF and K_EGG (the Biot number only), EGG_VOLUME_COEFF and EGG_LENGTH_RATIO');
   console.log('   (the minor diameter only; a cook by mass never reads them), ALPHA_REL_SD (the prior\'s width).');
@@ -694,43 +707,64 @@ if (ref !== null && run('reference')) {
 
 /* ============================================ 5. a grid of setups, locally */
 
-if (run('grid')) {
+if (run('grid') && ref !== null) {
   console.log('\n== 5. locally: the same, over a grid of setups at the default alpha');
-  const starts: StartMode[] = ['hot', 'cold'];
-  const coolings: Cooling[] = ['ice', 'tap', 'counter', 'eggCup'];
   const masses = [53, 68, 76];
   const levels = [0.22, 0.41, 0.62];
-  interface Cell { label: string; start: StartMode; cooling: Cooling; ch: Choices; base: number; thr: number }
+  interface Cell { label: string; groups: string[]; ch: Choices; base: number; thr: number }
   const cells: Cell[] = [];
-  for (const start of starts) for (const cooling of coolings) for (const mass_g of masses) for (const level of levels) {
-    const ch: Choices = { ...BASE, startMode: start, cooling, mass_g, level };
+  let tried = 0;
+  const add = (ch: Choices, label: string, groups: string[]): void => {
+    tried += 1;
     const b = solve(ch, K0);
-    if (!b.reachable) continue;
+    if (!b.reachable) return;
     const thr = thresholdOf(ch, K0, b.t).gap;
-    if (!Number.isFinite(thr)) continue;
-    cells.push({ label: `${start}/${cooling}/${mass_g} g/${level}`, start, cooling, ch, base: b.t, thr });
+    if (!Number.isFinite(thr)) return;
+    cells.push({ label, groups, ch, base: b.t, thr });
+  };
+  for (const start of ['hot', 'cold'] as StartMode[]) for (const cooling of ['ice', 'tap', 'counter', 'eggCup'] as Cooling[]) {
+    for (const mass_g of masses) for (const level of levels) {
+      add({ ...BASE, startMode: start, cooling, mass_g, level }, `${start}/${cooling}/${mass_g} g/${level}`, [start, cooling]);
+    }
   }
-  console.log(`   ${cells.length} reachable setups with a threshold, of ${starts.length * coolings.length * masses.length * levels.length}: `
-    + 'start {hot, cold} x cooling {ice, tap, counter, egg cup} x {53, 68, 76} g x {soft, jammy, fudgy};');
-  console.log('   fridge eggs, 2 L, two eggs, an eight-minute boil, sea level. Threshold range '
+  // The heat off, where the pan is all the heat there is: a cold start, at
+  // three volumes, each with a time to boil in proportion (240 s a litre).
+  for (const litres of [1, 2, 3]) for (const mass_g of masses) for (const level of levels) {
+    add({ ...BASE, startMode: 'cold', afterBoil: 'off', waterLitres: litres, timeToBoil_s: 240 * litres, mass_g, level },
+      `off/${litres} L/${mass_g} g/${level}`, ['heat off']);
+  }
+  console.log(`   ${cells.length} reachable setups with a threshold, of ${tried}: kept boiling, start {hot, cold} x cooling`);
+  console.log('   {ice, tap, counter, egg cup} x {53, 68, 76} g x {soft, jammy, fudgy}, 2 L, an eight-minute boil; and a cold');
+  console.log('   start with the heat off and an ice bath, {1, 2, 3} L (240 s a litre to boil) x the same sizes and words.');
+  console.log('   Fridge eggs, two of them, sea level. Threshold range '
     + `${Math.min(...cells.map((c) => c.thr)).toFixed(0)}-${Math.max(...cells.map((c) => c.thr)).toFixed(0)} s.`);
-  console.log('   per variable: worst |s| / threshold and where; how many setups cross 1; those crossings by start and cooling');
-  for (const v of [...VARIABLES, ...NUMERICS]) {
+  console.log('   per variable: worst |s| / threshold and where; how many setups cross 1, and which; how many still cross');
+  console.log('   after the alpha cook 2\'s refit gives for that change (section 2) is applied at the setup');
+  for (const [j, v] of [...VARIABLES, ...NUMERICS].entries()) {
     let worst = 0; let where = '';
-    let crosses = 0;
+    let crosses = 0; let crossesAfter = 0;
     const by: Record<string, number> = {};
     for (const c of cells) {
-      let r = 0;
-      for (let end = 0; end < 2; end++) r = Math.max(r, Math.abs(moved(v, end, c.ch, K0) - c.base) / c.thr);
+      let r = 0; let rAfter = 0;
+      for (let end = 0; end < 2; end++) {
+        const t = moved(v, end, c.ch, K0);
+        const d = Math.abs(t - c.base) / c.thr;
+        r = Math.max(r, d);
+        if (d >= 1 && j < VARIABLES.length) {
+          const refit = solve(c.ch, { ...K0, alpha: ALPHA_DEFAULT * Math.exp(ref.fitOwner[j][end]) }).t;
+          rAfter = Math.max(rAfter, Math.abs(t - refit) / c.thr);
+        }
+      }
       if (r > worst) { worst = r; where = c.label; }
       if (r >= 1) {
         crosses += 1;
-        by[c.start] = (by[c.start] ?? 0) + 1;
-        by[c.cooling] = (by[c.cooling] ?? 0) + 1;
+        for (const g of c.groups) by[g] = (by[g] ?? 0) + 1;
       }
+      if (rAfter >= 1) crossesAfter += 1;
     }
     const split = Object.entries(by).map(([key, n]) => `${key} ${n}`).join(', ');
-    console.log(`   ${pad(v.name, 25)} ${lpad(worst.toFixed(2), 6)} at ${pad(where, 26)} crosses ${lpad(String(crosses), 2)}/${cells.length}${split === '' ? '' : `  (${split})`}`);
+    console.log(`   ${pad(v.name, 25)} ${lpad(worst.toFixed(2), 6)} at ${pad(where, 22)} crosses ${lpad(String(crosses), 2)}/${cells.length}`
+      + `${split === '' ? '' : ` (${split})`}${crosses > 0 && j < VARIABLES.length ? `; after alpha ${crossesAfter}` : ''}`);
   }
 }
 
@@ -790,20 +824,17 @@ if (run('eggs') && filePath !== null && ref !== null) {
     + `sd ${sd(r0.at).toFixed(2)} C, n ${r0.at.length}; against the model's peak instead: mean ${f1(mean(r0.peak))} C, sd ${sd(r0.peak).toFixed(2)} C`);
   const rl = residuals({ ...K0, alpha: ALPHA_LEARNED });
   console.log(`   at the learned alpha ${ALPHA_LEARNED.toExponential(2)}: mean ${f1(mean(rl.at))} C, sd ${sd(rl.at).toFixed(2)} C`);
-  console.log('   negative is a yolk cooler, so softer, than the model said. The constants that move cook 2 most, at each end:');
+  console.log('   negative is a yolk cooler, so softer, than the model said. Every constant that moves the mean by 0.05 C or more:');
   console.log('   (shift is the change in the mean residual; a positive shift is a constant that has the model predict cooler,');
   console.log('   that is softer, and so would account for yolks softer than predicted)');
-  const top = CONSTANTS.map((v, j) => ({ v, j, w: Math.max(Math.abs(ref.delta[j][0][1]), Math.abs(ref.delta[j][1][1])) }))
-    .filter((x) => x.v.name !== 'ALPHA_DEFAULT').sort((a, b) => b.w - a.w).slice(0, 6);
-  for (const { v } of top) {
-    const parts: string[] = [];
-    for (let end = 0; end < 2; end++) {
-      const c = v.change[end](BASE, K0);
-      const rr = residuals(c.k);
-      parts.push(`${lpad(v.ends[end], 9)}: mean ${lpad(f1(mean(rr.at)), 5)} C, shift ${lpad(f1(mean(rr.at) - mean(r0.at)), 5)} C`);
-    }
+  const quiet: string[] = [];
+  for (const v of CONSTANTS) {
+    const shifts = [0, 1].map((end) => mean(residuals(v.change[end](BASE, K0).k).at) - mean(r0.at));
+    if (shifts.every((x) => Math.abs(x) < 0.05)) { quiet.push(v.name); continue; }
+    const parts = [0, 1].map((end) => `${lpad(v.ends[end], 9)}: shift ${lpad(f1(shifts[end]), 5)} C`);
     console.log(`   ${pad(v.name, 25)} ${parts.join('   ')}`);
   }
+  console.log(`   under 0.05 C either way: ${quiet.join(', ')}`);
 
   // 6b. Local sensitivities at each egg's own setup.
   const ownerFit = (j: number, end: number): number => Math.exp(ref.fitOwner[j][end]);
