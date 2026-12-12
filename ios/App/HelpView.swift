@@ -6,7 +6,7 @@ import EggTimerShared
 
 /// A section of Help, which a link on the main screen can open at.
 enum HelpSection: String, CaseIterable, Hashable, Identifiable {
-    case how, learn, reliable, odds, unsure, sources
+    case how, learn, reliable, odds, unsure, sources, thanks
     var id: String { rawValue }
 
     var titleKey: CopyKey {
@@ -17,6 +17,7 @@ enum HelpSection: String, CaseIterable, Hashable, Identifiable {
         case .odds: .`help.odds.title`
         case .unsure: .`help.unsure.title`
         case .sources: .`help.sources.title`
+        case .thanks: .`help.thanks.title`
         }
     }
 }
@@ -43,6 +44,7 @@ struct HelpView: View {
                     odds.id(HelpSection.odds)
                     unsure.id(HelpSection.unsure)
                     sources.id(HelpSection.sources)
+                    thanks.id(HelpSection.thanks)
                     privacy
                 }
                 .padding(20)
@@ -152,6 +154,54 @@ struct HelpView: View {
         }
     }
 
+    /// Who and what the app rests on, as the web lists them: from
+    /// help-acknowledgements.json, which the web bundles too. A name is data,
+    /// the same in every language; what it gave is a key of the catalogue.
+    private var thanks: some View {
+        section(.thanks) {
+            subhead(tr(.`help.thanks.people.title`))
+            thanksList(HelpThanks.all.people)
+            subhead(tr(.`help.thanks.science.title`))
+            thanksList(HelpThanks.all.science)
+            subhead(tr(.`help.thanks.software.title`))
+            thanksList(HelpThanks.all.software)
+            aside(tr(.`help.thanks.sounds`))
+        }
+    }
+
+    private func thanksList(_ entries: [HelpThanks.Entry]) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            ForEach(entries, id: \.name) { thanksEntry($0) }
+        }
+    }
+
+    /// A name, linked where it has an address, over what it gave: a key, or
+    /// for a person who checked a translation, that language by its own name,
+    /// as the language menu has it.
+    private func thanksEntry(_ e: HelpThanks.Entry) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            if let url = e.url.flatMap(URL.init(string:)) {
+                Link(destination: url) {
+                    Text(e.name).appFont(.footnote, weight: .semibold).underline()
+                }
+                .tint(.primary)
+            } else {
+                Text(e.name).appFont(.footnote, weight: .semibold)
+            }
+            if let words = thanksWords(e) {
+                Text(words).appFont(.footnote).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    private func thanksWords(_ e: HelpThanks.Entry) -> Words? {
+        if let key = e.key.flatMap(CopyKey.init(rawValue:)) { return tr(key) }
+        if let language = languages.first(where: { $0.tag == e.language }) {
+            return tr(.`help.thanks.checked`, ["language": .text(tr(language.name))])
+        }
+        return nil
+    }
+
     /// The last thing on the page, as on the web: the privacy page, which
     /// lives on the web app's site (privacy/index.html), plain English and
     /// outside the catalogue. `Link` hands it to Safari. Settings links it
@@ -230,6 +280,33 @@ struct HelpView: View {
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
+}
+
+/// Help's acknowledgements: who helped, the science and the software, each
+/// a name, perhaps an address, and the key of what it gave or the language a
+/// person checked.
+struct HelpThanks: Decodable {
+    struct Entry: Decodable {
+        let name: String
+        let url: String?
+        let key: String?
+        let language: String?
+    }
+    let people: [Entry]
+    let science: [Entry]
+    let software: [Entry]
+
+    /// help-acknowledgements.json from the repo root, bundled
+    /// (ios/project.yml); empty if it is missing, which `npm run ios:build`'s
+    /// check of the bundle fails.
+    static let all: HelpThanks = {
+        guard let url = Bundle.main.url(forResource: "help-acknowledgements", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let file = try? JSONDecoder().decode(HelpThanks.self, from: data) else {
+            return HelpThanks(people: [], science: [], software: [])
+        }
+        return file
+    }()
 }
 
 /// One of Help's sources: its citation, and the address it links to.

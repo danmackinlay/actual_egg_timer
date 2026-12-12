@@ -13,7 +13,8 @@ import os
 /// The screenshot kit: a given screen on a simulator nobody drives
 /// (`xcrun simctl launch … -uiScreen settings`).
 ///
-/// - `-uiScreen settings`, `help`, `help-reliable`: push that page.
+/// - `-uiScreen settings`, `help`, `help-reliable`, `help-thanks`: push that
+///   page.
 /// - `-uiScreen clause-egg`, `clause-from`, `clause-start`, `clause-cooling`:
 ///   open that clause's choice under the sentence.
 /// - `-uiScreen certainty-open`: open what the certainty line under the time

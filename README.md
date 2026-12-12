@@ -1002,8 +1002,9 @@ Building it, the checks, reviewing the words and the end-to-end runs: `DEVELOPIN
 
 Every source below has now been read at first hand except where marked. `references.bib`
 carries the full BibTeX, including the items that turned out to matter but were never
-cited in the first draft. The access notes are there because the first build of this
-model recorded these as unreachable; they are not.
+cited in the first draft. The ChefSteps, López-Alt and Omnicalculator pages are ordinary
+web pages, so they are linked here and have no entry there. The access notes are there
+because the first build of this model recorded these as unreachable; they are not.
 
 **Heat transfer in eggs**
 
@@ -1105,7 +1106,8 @@ model recorded these as unreachable; they are not.
 
 - Douglas Baldwin, "A Practical Guide to Sous Vide Cooking".
   <https://douglasbaldwin.com/sous-vide.html>
-- ChefSteps Egg Calculator. <https://www.chefsteps.com/activities/the-egg-calculator>
+- ChefSteps Egg Calculator, an empirical time-temperature mapping from a kitchen
+  rather than a model. <https://www.chefsteps.com/activities/the-egg-calculator>
 - J. Kenji López-Alt, Serious Eats Food Lab, on boiled eggs and peelability.
   <https://www.splendidtable.org/story/2022/11/22/j-kenji-lopezalts-perfect-hard-boiled-eggs>
 - Martin Lersch, Khymos, "Towards the perfect soft boiled egg".
@@ -1316,6 +1318,56 @@ Analytical Manual, 2022 thermal fracture trials, n = 1,240 eggs"). No such study
 The domains observed doing this were `lifetips.alibaba.com`, `thelivinglook.com`,
 `cooknestdaily.org` and `biennialsandeducation.org`. Nothing from them is used here, and
 they are named so that nobody re-ingests them while extending this work.
+
+---
+
+## Acknowledgements
+
+The apps thank the same people in Help, from `help-acknowledgements.json`.
+
+**People who helped.** Vojtěch Kovařík read the Czech translation on the
+screen and checked it.
+
+**The science.** The model is built on other people's work; §10 has the
+citations, and this is the thanks.
+
+- C.D.H. Williams, for the one-term formula the model started from (§3) and
+  the 63 °C soft yolk at the yolk's boundary. The hard-boiled targets
+  credited to him elsewhere are not his (§11.1).
+- D. Buay, S.K. Foong, D. Kiang, L. Kuppan and V.H. Liew, for the
+  thermocouple trace of a real egg in boiling water that the model is
+  validated against (§7), and their whole-egg diffusivity.
+- B. Abbasnezhad, N. Hamdami, J.-Y. Monteau and H. Vatankhah, for the
+  albumen's properties against temperature, which settled the diffusivity
+  (§11.1), and the yolk's radius.
+- S. Denys, J.G. Pieters and K. Dewettinck, for the shell and the heat
+  transfer at its surface, which bound the Biot number (§11.2).
+- C. Vega and R. Mercadé-Prieto, for the yolk's gelation kinetics:
+  `Z_YOLK` and the absolute anchor of the dose scale (§4).
+- M. Weijers, P.A. Barneveld, M.A. Cohen Stuart and R.W. Visschers, for
+  ovalbumin's denaturation kinetics: `Z_WHITE`.
+- J.S.R. Coimbra and colleagues, for the egg's heat capacity and
+  conductivity: `C_EGG`, `K_EGG`.
+- D.F. Hoyt, for an egg's volume from its length and breadth:
+  `EGG_VOLUME_COEFF`.
+- D.R. Stull, for the Antoine coefficients that give water's boiling point
+  at altitude (`src/core/thermo.ts`).
+
+**Software, typeface and sounds.** Neither app has a runtime dependency of
+its own; the server has two.
+
+- [Netlify Blobs](https://github.com/netlify/primitives) (`@netlify/blobs`,
+  Netlify, MIT), the store the server keeps shared results in.
+- [cborg](https://github.com/rvagg/cborg) (Rod Vagg, Apache-2.0), which
+  reads the CBOR in an iPhone's App Attest proof (`server/appAttest.ts`).
+- [IM FELL English](https://fonts.google.com/specimen/IM+Fell+English),
+  Igino Marini's digitisation of the Fell Types, the face of the English of
+  1750, under the SIL Open Font License 1.1, which ships beside the font in
+  both apps (`assets/fonts/OFL.txt`, `ios/App/Fonts/OFL.txt`).
+- The hen's two alarm sounds are recordings from Freesound, both CC0: the
+  egg song by [Jofae](https://freesound.org/s/353252/) and the alarm call by
+  [Rudmer Rotteveel](https://freesound.org/s/316920/). The wind-up timer and
+  the cuckoo clock are synthesised (`src/ui/alarmSounds.ts`).
 
 ---
 
