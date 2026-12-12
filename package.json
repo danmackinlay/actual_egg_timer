@@ -17,6 +17,7 @@
     "rank": "node studies/rank.ts",
     "probe": "node studies/probe.ts",
     "decide": "node studies/decide.ts",
+    "sensitivity": "node studies/sensitivity.ts",
     "posterior": "node tools/posterior.ts",
     "sbc": "node tools/posterior.ts sbc",
     "sounds": "node tools/sounds.ts",
