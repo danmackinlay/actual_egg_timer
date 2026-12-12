@@ -42,11 +42,11 @@ new prior. `fit/data/` is gitignored: pulled records are people's eggs.
 ## The owner's own results, and the trusted list
 
 The owner vouches for their own random IDs (`DECISIONS.md` 82): every egg
-under one that comes from the owner's own results file (`import`, below)
-counts at the attested tier's full weight, whatever tier it came in, and a
-trusted cook is never held out. An egg pulled from the live store is not
-trusted for its ID alone - an ID is shown on screen, so anyone who learned one
-could post under it - unless its twin from the file is. The list never goes into git - it would
+under one counts at the attested tier's full weight, whatever tier it came
+in, whether it was pulled from the live store or came from the owner's own
+results file (`import`, below), and a trusted cook is never held out. So the
+owner's devices count in full straight from a pull, a build from Xcode
+included, with no export and import before each fit. The list never goes into git - it would
 tie the owner to their results - so it lives in `fit/trusted.local.txt`
 (gitignored), one ID per line, `#` for comments, and in `EGGFIT_TRUSTED`
 (commas or spaces); the two are pooled. To set it up:
@@ -57,8 +57,9 @@ cp fit/trusted.example.txt fit/trusted.local.txt
 # Your random ID, on each device that has shared)
 ```
 
-A device's whole log, shared or not, comes in through "Export my results"
-(Settings, What I've learned) and `import` (`DECISIONS.md` 107):
+A device's eggs that were never shared - its whole log, shared or not -
+come in through "Export my results" (Settings, What I've learned) and
+`import` (`DECISIONS.md` 107):
 
 ```
 npm run eggs -- import ~/Downloads/actual-egg-timer-results-2026-10-05.json fit/data/imported.jsonl
