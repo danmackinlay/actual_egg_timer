@@ -390,10 +390,13 @@ Decided by the owner, 5 October 2026, on the 0.4 line:
     `npm run eggs -- pull` and `import` mark the lines, and the fit reads
     the list again. The published population counts trusted eggs and names
     no one.
-    Amended 6 October 2026: an ID on the list
-    is not enough, since anyone who learns it could post at full weight
-    under it. A result counts in full only if it is in a results file the
-    owner exported and imported, or is the pulled twin of one that is.
+    An egg under a listed ID counts in full whether it was pulled from the
+    live store or imported from a results file (12 December 2026), so the
+    owner's devices count without an export and import before each fit;
+    a device's eggs that were never shared still come in by import. That
+    someone who learned an ID could post under it was weighed and set
+    aside: "Right but this is extremely unlikely I think. I don't show
+    strangers my app settings page".
 83. **An odds-shaded slider in both apps; only what the pan cannot deliver
     refuses, and low odds warn.** Reachability ("softest possible") comes
     from the odds, not the mean solve, and the shading is relative to the
