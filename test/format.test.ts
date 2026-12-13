@@ -171,6 +171,20 @@ test('a Czech UI formats as Czech wherever the device is; an English one follows
     'en-CZ: the web printed 09:05 and iOS 9:05; both print 9:05');
 });
 
+test('a German UI writes German numbers abroad, and Swiss ones in Switzerland', () => {
+  assert.equal(formattingLocale('de', 'DE', null), 'de-DE');
+  assert.equal(formattingLocale('de', 'AU', null), 'de-DE', 'German words, German numbers, not the region\'s English');
+  assert.equal(formattingLocale('de', 'US', 'h12'), 'de-DE-u-hc-h12');
+  assert.equal(formattingLocale('de', null, null), 'de-DE');
+  assert.equal(formattingLocale('de', 'ch', null), 'de-CH', 'Switzerland writes its own');
+  assert.equal(formattingLocale('de', 'LI', null), 'de-LI');
+  assert.equal(formattingLocale('de', 'AT', null), 'de-DE', 'Intl and Foundation disagree on de-AT');
+  assert.equal(formatNumber(formattingLocale('de', 'US', null), 1234.5, 1), '1.234,5');
+  assert.equal(formatNumber(formattingLocale('de', 'CH', null), 1234.5, 1), '1\'234.5');
+  assert.equal(formatNumber(formattingLocale('de', 'AT', null), 1234.5, 1), '1.234,5');
+  assert.equal(formatTimeOfDay(formattingLocale('de', 'US', null), 15 * 3600 + 5 * 60, false), '15:05');
+});
+
 // --------------------------------------------------------------------------
 // 5. English, through the web's renderer
 // --------------------------------------------------------------------------

@@ -209,7 +209,18 @@ export type HourCycle = 'h11' | 'h12' | 'h23' | 'h24';
  * `en-IN` "1,23,456". A language joins this list when its catalogue ships,
  * and the Swift twin holds the same list.
  */
-const OWN_CONVENTION: Readonly<Record<string, string>> = { cs: 'CZ' };
+const OWN_CONVENTION: Readonly<Record<string, string>> = { cs: 'CZ', de: 'DE' };
+
+/**
+ * The regions where a language in `OWN_CONVENTION` writes numbers its own
+ * way, and so keeps the region: a German UI in Switzerland writes Swiss
+ * numbers, "1'234.5", and in Australia or the US German ones, "1.234,5", not
+ * the region's English. Austria is not here, though CLDR 48 gives it a
+ * space, "1 234,5": Foundation writes "1.234,5" for `de-AT`, so an Austrian
+ * formats as `de-DE` and the two apps agree. The Swift twin holds the same
+ * list.
+ */
+const OWN_REGIONS: Readonly<Record<string, readonly string[]>> = { de: ['CH', 'LI'] };
 
 /**
  * The locale numbers and times are formatted in: the language the app speaks,
@@ -217,7 +228,8 @@ const OWN_CONVENTION: Readonly<Record<string, string>> = { cs: 'CZ' };
  * device is in.
  *
  * The language comes from the UI, not the device, so that a Czech UI writes
- * "2,4" even on a phone set to English (`OWN_CONVENTION`). A private-use
+ * "2,4" even on a phone set to English (`OWN_CONVENTION`), and a German one
+ * in Switzerland writes Swiss numbers (`OWN_REGIONS`). A private-use
  * subtag (the `x-1750` of LANGUAGE.md §6) is a register, not a format, and is
  * dropped. A region that is not two letters or three digits is ignored.
  *
@@ -231,8 +243,13 @@ export function formattingLocale(
   let tag = languageOf(uiLanguage);
   if (tag === '' || !isLanguage(tag)) tag = 'en';
   const home = Object.prototype.hasOwnProperty.call(OWN_CONVENTION, tag) ? OWN_CONVENTION[tag] : undefined;
-  if (home !== undefined) tag += `-${home}`;
-  else if (typeof region === 'string' && isRegion(region)) tag += `-${region.toUpperCase()}`;
+  const known = typeof region === 'string' && isRegion(region) ? region.toUpperCase() : null;
+  if (home === undefined) {
+    if (known !== null) tag += `-${known}`;
+  } else {
+    const own = Object.prototype.hasOwnProperty.call(OWN_REGIONS, tag) ? OWN_REGIONS[tag] : [];
+    tag += `-${known !== null && own.includes(known) ? known : home}`;
+  }
   if (hourCycle !== null && hourCycle !== undefined) tag += `-u-hc-${hourCycle}`;
   return tag;
 }

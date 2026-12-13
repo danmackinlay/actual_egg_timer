@@ -80,6 +80,7 @@ export const LANGUAGES: readonly Language[] = [
   { tag: DEFAULT_LANGUAGE, name: 'language.en' },
   { tag: PERIOD_LANGUAGE, name: 'language.en1750' },
   { tag: 'cs', name: 'language.cs' },
+  { tag: 'de', name: 'language.de' },
 ];
 
 /**
@@ -177,6 +178,9 @@ export function pluralCategory(locale: string, n: number, fractionDigits: number
       if (i === 1) return 'one';
       if (i >= 2 && i <= 4) return 'few';
       return 'other';
+    case 'de':
+      // one: i = 1 and v = 0
+      return i === 1 && whole ? 'one' : 'other';
     default:
       // A language with no rule yet. `other` is the one form every message
       // has, so this renders something rather than nothing - and the fixture

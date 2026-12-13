@@ -259,6 +259,7 @@ const NOT_TWINNED: Record<string, string> = {
   'format.ts NUMBER_FORMATS': 'the web\'s cache of Intl formatters',
   'format.ts TIME_FORMATS': 'the web\'s cache of Intl formatters',
   'format.ts OWN_CONVENTION': 'Intl\'s locales; Foundation\'s are held by format.json',
+  'format.ts OWN_REGIONS': 'Intl\'s locales; Foundation\'s are held by format.json',
   'recordCheck.ts ALWAYS_WRITTEN': 'the record\'s Codable, held by record.json',
   'geometry.ts SIZE_TABLES': RECORD_ENUM,
   'infer.ts YOLK_WORDS': RECORD_ENUM,

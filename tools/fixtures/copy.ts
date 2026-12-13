@@ -26,7 +26,7 @@ const LANGUAGE_TAGS: string[] = LANGUAGES.map((l) => l.tag);
  * placeholders, is a test in each app (copy.test.ts, CopyConformance),
  * not rows here. */
 const COPY_COUNTS = [0, 1, 2, 3, 4, 5, 11, 21, 22, 1.5, 2.5, 0.5];
-const PLURAL_LOCALES = ['en', 'en-GB-x-1750', 'cs', 'cs-CZ', 'de'];
+const PLURAL_LOCALES = ['en', 'en-GB-x-1750', 'cs', 'cs-CZ', 'de', 'de-CH', 'fr'];
 const PLURAL_NUMBERS = [0, 1, 2, 3, 4, 5, 10, 11, 21, 22, 100, 101, 1.5, 2.5, 0.5, 1.25, -1, -2];
 
 /** The English the others fall back to: one message for each thing a

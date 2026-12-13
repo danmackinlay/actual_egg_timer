@@ -17,6 +17,7 @@ public let languages: [Language] = [
     Language(tag: "en", name: .`language.en`),
     Language(tag: "en-x-1750", name: .`language.en1750`),
     Language(tag: "cs", name: .`language.cs`),
+    Language(tag: "de", name: .`language.de`),
 ]
 
 // MARK: - src/core/format.ts
